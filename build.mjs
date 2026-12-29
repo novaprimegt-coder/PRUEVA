@@ -1,3 +1,4 @@
+import { integrateSpiritual } from './spiritual-build.mjs';
 import { readFile, writeFile, mkdir, copyFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { dirname } from 'node:path';
@@ -27,6 +28,7 @@ for(const asset of await load('media-manifest.json')){
  if(audio.length!==asset.size||hash(audio)!==asset.sha256)throw Error('Audio no válido');
  await writeFile(await target(asset.path),audio);
 }
+await integrateSpiritual(source,dest);
 const auth=await readFile(new URL('taskflow-firebase-v108.js',dest),'utf8');
 const project=auth.match(/projectId:'([^']+)'/)?.[1];
 if(project!=='taskflow-b0ece')throw Error('Proyecto Firebase incorrecto');

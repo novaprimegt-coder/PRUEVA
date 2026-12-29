@@ -1,0 +1,30 @@
+#tfSpiritualEntry {cursor:pointer}
+#tfSpiritualGuide{box-sizing:border-box;width:min(94vw,700px);max-height:88dvh;padding:0;border:1px solid #56747c;border-radius:22px;color:#eef6f5;background:#111c25;box-shadow:0 22px 70px #0009;overflow:auto;font:400 15px/1.55 system-ui,sans-serif;z-index:2147483000}
+#tfSpiritualGuide::backdrop{background:#000a;backdrop-filter:blur(4px)}
+#tfSpiritualGuide *{box-sizing:border-box}
+#tfSpiritualGuide header{position:sticky;top:0;background:#111c25;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 20px;border-bottom:1px solid #ffffff24;z-index:2}
+#tfSpiritualGuide header h2{font-size:19px;margin:0;color:#f2f6f6}
+#tfSpiritualGuide button{font:inherit;cursor:pointer;background:#1d3540;color:#e6f5ef;border:1px solid #58817c;border-radius:12px;padding:9px 13px;min-height:42px}
+#tfSpiritualGuide button:hover,#tfSpiritualGuide button:focus-visible{background:#2f5956;outline:2px solid #a5dfbf;outline-offset:2px}
+#tfSpiritualGuide button[data-active="true"]{background:#a9dbc0;color:#102820;font-weight:700}
+#tfSpiritualGuide button:disabled{opacity:.6;cursor:wait}
+#tfSpiritualGuide .sg-body{padding:18px 20px 22px}
+#tfSpiritualGuide .sg-tabs,#tfSpiritualGuide .sg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+#tfSpiritualGuide .sg-muted{color:#b5c8c9;font-size:13px;margin:10px 0}
+#tfSpiritualGuide .sg-reflection{background:linear-gradient(145deg,#254041,#172a33);border:1px solid #52766e;border-radius:17px;padding:18px;margin:12px 0 18px}
+#tfSpiritualGuide blockquote{margin:10px 0;padding:10px 12px;background:#152831;border-left:3px solid #a9dbc0;border-radius:5px;white-space:pre-wrap}
+#tfSpiritualGuide blockquote strong{display:block;font-size:12px;color:#a9dbc0}
+#tfSpiritualGuide .sg-log{display:flex;flex-direction:column;gap:10px;max-height:35dvh;min-height:100px;overflow:auto;padding:4px 4px 12px}
+#tfSpiritualGuide .sg-msg{padding:11px 13px;border-radius:14px;background:#20323e;white-space:pre-wrap;overflow-wrap:anywhere}
+#tfSpiritualGuide .sg-user{align-self:flex-end;background:#325449;max-width:92%}
+#tfSpiritualGuide label{display:block;margin:10px 0}
+#tfSpiritualGuide input:not([type=checkbox]),#tfSpiritualGuide select,#tfSpiritualGuide textarea{display:block;width:100%;min-width:0;max-width:100%;padding:10px 12px;background:#0b161e;border:1px solid #607b80;border-radius:10px;color:#f0f7f7;font:inherit;outline-offset:2px}
+#tfSpiritualGuide input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:#a9dbc0}
+#tfSpiritualGuide textarea{resize:vertical;min-height:80px}
+#tfSpiritualGuide .sg-form{margin-top:12px}
+#tfSpiritualGuide .sg-form button{margin-top:8px}
+#tfSpiritualGuide .sg-reader-nav{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+#tfSpiritualGuide .sg-verse{padding:7px 0;border-bottom:1px solid #ffffff17}
+#tfSpiritualGuide .sg-verse b{color:#a9dbc0}
+#tfSpiritualGuide [hidden]{display:none!important}
+@media(max-width:480px){#tfSpiritualGuide{width:95vw;max-height:90dvh;border-radius:16px}#tfSpiritualGuide header,#tfSpiritualGuide .sg-body{padding:13px}#tfSpiritualGuide .sg-tabs{gap:5px}#tfSpiritualGuide .sg-tabs button{flex:1;padding:6px;font-size:13px}}

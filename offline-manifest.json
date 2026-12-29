@@ -67,5 +67,8 @@
   "taskflow-v13073-mission-sound.js",
   "taskflow-v13078-mind-unified-style.js",
   "taskflow-visual-v158.css",
-  "taskflow-visual-v214.css"
+  "taskflow-visual-v214.css",
+  "spiritual-core.mjs",
+  "spiritual-guide.mjs",
+  "spiritual-guide.css"
 ]

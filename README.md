@@ -22,3 +22,9 @@ Se retiraron los anuncios, la segmentación publicitaria, los planes de pago, el
 Con Node.js ejecuta `node build.mjs` desde esta carpeta. El directorio `dist` contiene la aplicación y su entrada `index.html`. Sírvelo por HTTPS o en localhost. El proceso comprueba los recursos locales y la integridad de los archivos de audio. La caché sin conexión solo incluye recursos estáticos de la copia.
 
 Este repositorio es público. La protección de acceso corresponde al proyecto de Vercel. Mantén habilitada la autenticación de Vercel en todos los despliegues. No guardes credenciales administrativas, sesiones, datos personales ni archivos de configuración privados en el repositorio.
+
+## Guía espiritual · 1.1.0
+
+Módulo exclusivo de la rama personal. La reflexión inicial aparece una vez por cuenta y navegador después de autenticar en Firebase; en Ajustes se puede habilitar la reflexión al primer acceso de cada día. El chat se abre desde Acciones rápidas → Guía espiritual. Utiliza un motor local de orientación temática (no IA generativa), citas exactas y búsqueda en toda la Biblia. Las conversaciones son temporales y no se transmiten al servidor; recordar temas generales en este dispositivo es opcional y se pueden borrar. No requiere suscripciones ni claves nuevas.
+
+Texto: Santa Biblia, Reina-Valera 1909, dominio público, [eBible.org](https://ebible.org/details.php?id=spaRV1909), archivo spaRV1909_vpl.txt; 66 libros y 31.102 registros (incluidos 18 marcadores vacíos de versificación de la edición fuente). El texto comprimido se distribuye en partes y el proceso de compilación verifica su SHA-256 y lo integra como recurso local, sin consultas externas durante el uso.
