@@ -1,4 +1,4 @@
-# TaskFlow Personal 1.0.0
+# TaskFlow Personal 1.0.1
 
 Esta rama contiene la edición personal de TaskFlow 12.36. El origen es `novaprimegt-coder/TaskFlow_Sistem` en la revisión `8c505059a390c4b2734d2dec1b4d626143dbfe7a`. La rama principal de PRUEVA mantiene la demostración anterior.
 

@@ -55,3 +55,8 @@
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 0 19px rgba(48,222,255,.18),0 0 16px rgba(143,89,255,.12) !important;
   pointer-events:none !important;
 }
+
+/* El panel personal no necesita una franja inferior reservada. */
+#policyPage.policy-page.open{padding-bottom:0!important}
+#policyPage .policy-page-inner{padding-bottom:12px!important}
+#policyPage .policy-page-bottom{position:static!important}
