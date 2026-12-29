@@ -40,3 +40,48 @@ export function lookup(bible,input){
  return bible.all.map(v=>({v,score:words.reduce((s,w)=>s+(v.search.includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,20).map(x=>x.v);
 }
 export function crisis(message){return /suicid|matarme|quitarme la vida|no quiero vivir|hacerme dano|autolesion|me va a matar|me golpea|abuso fisico/.test(norm(message))}
+
+// Cada reflexión vincula una cita real a una historia bíblica relacionada.
+// El relato es una síntesis explicativa, no una cita bíblica.
+export const STORIES={
+ general:[
+  {key:'1SA 17:47',title:'Una fe más grande que el miedo',story:'David llegó al campamento y encontró a Israel atemorizado por Goliat. En lugar de medir sus posibilidades por el tamaño del gigante, decidió avanzar confiando en Dios. Con una honda y una piedra venció al enemigo. No necesitas tener resuelto todo para dar el siguiente paso con valentía.',source:'1 Samuel 17:32–50'},
+  {key:'JOS 1:9',title:'Avanza con valor',story:'Después de la muerte de Moisés, Josué recibió la responsabilidad de dirigir al pueblo. Dios le pidió ser fuerte y valiente. Josué siguió adelante paso a paso. Cuando una nueva responsabilidad parezca demasiado grande, recuerda que puedes afrontar hoy lo que tienes delante.',source:'Josué 1:1–11'},
+  {key:'GEN 50:20',title:'El mal no fue el final',story:'José fue vendido por sus hermanos y pasó por prisión en Egipto. Años después, llegó a una posición desde la que pudo ayudar a su familia durante el hambre. Su historia muestra que una etapa difícil no tiene por qué definir el resto de tu vida.',source:'Génesis 37; 39–50'}
+ ],
+ negocio:[
+  {key:'PRO 21:5',title:'Construye con paciencia',story:'Nehemías examinó de noche los muros derribados de Jerusalén antes de organizar su reconstrucción. Después convocó a los trabajadores y distribuyó las tareas. Su ejemplo nos recuerda que, antes de actuar, conviene conocer el problema, planificar y avanzar con constancia.',source:'Nehemías 2:11–18; 3'},
+  {key:'GEN 41:35',title:'Prepárate para el futuro',story:'José propuso guardar parte de la cosecha durante los años de abundancia de Egipto. Cuando llegó el hambre, las reservas permitieron alimentar a la población. La prudencia también consiste en separar recursos hoy para afrontar los tiempos difíciles de mañana.',source:'Génesis 41:28–49, 53–57'}
+ ],
+ relaciones:[
+  {key:'GEN 50:21',title:'El valor de reconciliarse',story:'Tras la muerte de Jacob, los hermanos de José temieron que les devolviera el daño que le habían causado. José decidió no vengarse y les ofreció ayuda. Su respuesta enseña a buscar la paz sin negar lo ocurrido. Perdonar no obliga a permanecer en una relación que te haga daño.',source:'Génesis 50:15–21'},
+  {key:'RUT 1:16',title:'La lealtad en tiempos difíciles',story:'Cuando Noemí decidió regresar a Belén, Rut eligió acompañarla pese a un futuro incierto. Juntas afrontaron la dificultad y Rut trabajó para sostenerlas. Su historia recuerda el valor de la compañía, la responsabilidad y el cuidado mutuo.',source:'Rut 1:8–18; 2'}
+ ],
+ ansiedad:[
+  {key:'MAR 4:39',title:'En medio de la tormenta',story:'Los discípulos estaban en una barca cuando una tormenta comenzó a llenarla de agua. Aterrados, despertaron a Jesús; él calmó el viento y el mar. El relato no niega el miedo, sino que invita a buscar calma y apoyo cuando las circunstancias parecen superarnos.',source:'Marcos 4:35–41'},
+  {key:'PSA 56:3',title:'Confianza cuando llega el miedo',story:'David huyó de Saúl y vivió bajo amenazas. En su aflicción acudió a Dios y expresó tanto su miedo como su confianza. No escondas lo que te preocupa: puedes reconocerlo, buscar apoyo y dar un paso a la vez.',source:'1 Samuel 21:10–15; Salmos 56'}
+ ],
+ duelo:[
+  {key:'JOH 11:35',title:'También hay lugar para las lágrimas',story:'Cuando Jesús llegó a Betania, encontró a Marta y María lamentando la muerte de Lázaro. Al ver el dolor de quienes lo rodeaban, Jesús lloró. La tristeza no es una falta de fe; es legítimo sentirla y recibir consuelo de quienes te acompañan.',source:'Juan 11:17–36'},
+  {key:'PSA 34:18',title:'Cerca de quien sufre',story:'Noemí regresó a Belén después de perder a su esposo y sus hijos. Rut permaneció a su lado y la acompañó en una etapa de mucha incertidumbre. A veces el consuelo comienza con alguien que decide no dejarnos solos.',source:'Rut 1:3–22'}
+ ],
+ disciplina:[
+  {key:'NEH 6:3',title:'No abandones tu propósito',story:'Mientras reconstruía el muro de Jerusalén, Nehemías recibió invitaciones que buscaban apartarlo de su trabajo. Él se mantuvo concentrado en su responsabilidad y continuó. Recuerda tu prioridad y protege el tiempo que necesitas para cumplirla.',source:'Nehemías 6:1–9'},
+  {key:'GAL 6:9',title:'La constancia da fruto',story:'Pablo y Bernabé recorrieron varias ciudades, afrontaron oposición y volvieron a fortalecer a quienes habían conocido. No dejaron su tarea por las dificultades. Perseverar significa retomar lo importante incluso cuando el avance es lento.',source:'Hechos 14'}
+ ],
+ fe:[
+  {key:'1SA 17:47',title:'Una fe más grande que el miedo',story:'David llegó al campamento y encontró a Israel atemorizado por Goliat. En lugar de medir sus posibilidades por el tamaño del gigante, decidió avanzar confiando en Dios. Con una honda y una piedra venció al enemigo. Da hoy un paso con valentía, aunque el desafío parezca inmenso.',source:'1 Samuel 17:32–50'},
+  {key:'JOS 1:9',title:'Avanza con valor',story:'Tras la muerte de Moisés, Josué recibió la responsabilidad de guiar al pueblo. Dios le pidió ser fuerte y valiente. Josué aceptó su nueva tarea y organizó al pueblo para avanzar. La confianza también se demuestra al afrontar nuestras responsabilidades.',source:'Josué 1:1–11'}
+ ],
+ salud:[
+  {key:'MAR 6:31',title:'Descansar también es avanzar',story:'Los discípulos regresaron de sus viajes y contaron a Jesús lo que habían hecho. Como había tanta gente que ni siquiera tenían tiempo para comer, él los invitó a retirarse a un lugar tranquilo y descansar. No ignores el cansancio: cuidar de ti también importa.',source:'Marcos 6:30–32'},
+  {key:'1KI 19:7',title:'Recupera tus fuerzas',story:'Elías, agotado y temeroso, se apartó al desierto. Allí recibió alimento y pudo descansar antes de continuar su camino. A veces el siguiente paso empieza por atender nuestras necesidades físicas y buscar el apoyo necesario.',source:'1 Reyes 19:1–8'}
+ ]
+};
+export function reflection(bible,topicId,seed){
+ const pool=STORIES[topicId]||STORIES.general;
+ const chosen=pool[((seed%pool.length)+pool.length)%pool.length];
+ const verse=bible.map.get(chosen.key);
+ if(!verse?.text)throw Error('La cita de reflexión no está disponible');
+ return {...chosen,verse};
+}
