@@ -1,0 +1,63 @@
+/* TaskFlow V173 — edición del perfil. Estilos estrictamente contenidos. */
+#tfProfileOverlay .tfpe-user-row{display:grid!important;grid-template-columns:minmax(0,1fr) 82px!important;grid-template-rows:auto minmax(50px,auto)!important;gap:7px 10px!important;align-items:center!important;padding-right:0!important;min-width:0!important}
+#tfProfileOverlay .tfpe-user-row>span:first-child{grid-column:1/-1!important;grid-row:1!important;align-self:end!important;margin-bottom:0!important}
+#tfProfileOverlay .tfpe-user-row>strong{grid-column:1!important;grid-row:2!important;align-self:stretch!important;height:100%!important;margin-top:0!important;min-height:50px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;overflow-wrap:anywhere!important;min-width:0!important;max-width:100%!important}
+#tfProfileOverlay .tfpe-edit-button{grid-column:2!important;grid-row:2!important;position:static!important;top:auto!important;right:auto!important;transform:none!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:stretch!important;height:100%!important;box-sizing:border-box!important;gap:5px!important;min-height:50px!important;min-width:0!important;width:82px!important;padding:7px 6px!important;border:1px solid rgba(29,222,221,.56)!important;border-radius:11px!important;background:linear-gradient(125deg,rgba(3,109,142,.39),rgba(31,46,109,.53))!important;color:#6af5ef!important;font:800 11px system-ui,sans-serif!important;cursor:pointer!important}
+#tfProfileOverlay .tfpe-user-row>.tfpe-edit-button>span{display:inline!important;margin:0!important;color:inherit!important;font:inherit!important;letter-spacing:normal!important;text-transform:none!important}
+#tfProfileOverlay .tfpe-edit-button svg{width:16px!important;height:16px!important;flex:none!important}
+#tfProfileOverlay .tfpe-edit-button:focus-visible,#tfProfileOverlay .tfpe-save:focus-visible,#tfProfileOverlay .tfpe-panel input:focus-visible,#tfProfileOverlay #tfpeCancel:focus-visible{outline:2px solid #98fff7!important;outline-offset:2px!important}
+#tfProfileOverlay .tfpe-panel[hidden],#tfProfileOverlay .tfpe-form[hidden]{display:none!important}
+#tfProfileOverlay .tfpe-panel{display:grid!important;gap:13px!important;padding:17px!important;margin:5px 0!important;border:1px solid rgba(29,222,221,.47)!important;border-radius:17px!important;background:radial-gradient(ellipse at 100% 0%,rgba(68,32,157,.22),transparent 60%),linear-gradient(135deg,#101d3b,#0b172d)!important;box-shadow:0 7px 22px #020c1a50!important;color:#edfaff!important}
+#tfProfileOverlay .tfpe-panel-heading{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:9px!important}
+#tfProfileOverlay .tfpe-panel-heading strong{font:900 15px system-ui,sans-serif!important;background:linear-gradient(95deg,#37ecf2,#62efbb,#c79aff);background-clip:text;-webkit-background-clip:text;color:transparent!important}
+#tfProfileOverlay #tfpeCancel{width:34px!important;height:34px!important;flex:none!important;border:1px solid rgba(113,138,199,.4)!important;border-radius:10px!important;background:#15274a!important;color:#fff!important;font-size:22px!important;cursor:pointer!important}
+#tfProfileOverlay .tfpe-form{display:grid!important;gap:9px!important;min-width:0!important}
+#tfProfileOverlay .tfpe-form label{font:800 11px system-ui,sans-serif!important;color:#c5d9f7!important}
+#tfProfileOverlay .tfpe-form input{display:block!important;width:100%!important;min-width:0!important;min-height:46px!important;padding:10px 13px!important;border:1px solid rgba(88,165,213,.52)!important;border-radius:12px!important;background:#07172c!important;color:#edfaff!important;font:600 13px system-ui,sans-serif!important;outline:none!important}
+#tfProfileOverlay .tfpe-form input:focus{border-color:#49f1ea!important;box-shadow:0 0 0 2px #1ef3ef22!important}
+#tfProfileOverlay .tfpe-note{margin:4px 0 1px!important;color:#b0c5dd!important;font:500 11px/1.5 system-ui,sans-serif!important}
+#tfProfileOverlay .tfpe-save{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;min-height:46px!important;margin:4px 0 0!important;border:1px solid #85f9f1!important;border-radius:13px!important;background:linear-gradient(105deg,#06cde5,#0de9c3,#53f6aa)!important;color:#052b39!important;font:900 13px system-ui,sans-serif!important;cursor:pointer!important;box-shadow:0 0 17px #0decdd36!important}
+#tfProfileOverlay .tfpe-message:empty{display:none!important}
+#tfProfileOverlay .tfpe-message{margin:0!important;font:600 12px/1.55 system-ui,sans-serif!important;color:#c2dbef!important}
+#tfProfileOverlay .tfpe-message[data-tone=error]{color:#ffc0cc!important}
+#tfProfileOverlay .tfpe-message[data-tone=ok]{color:#6df6bd!important}
+#tfProfileOverlay .tfpe-panel :disabled,#tfProfileOverlay .tfpe-edit-button:disabled{opacity:.48!important;cursor:wait!important}
+@media(max-width:360px){#tfProfileOverlay .tfpe-user-row{grid-template-columns:minmax(0,1fr) 72px!important;column-gap:8px!important}#tfProfileOverlay .tfpe-edit-button{width:72px!important;font-size:10px!important}#tfProfileOverlay .tfpe-panel{padding:13px!important}}
+@media(prefers-reduced-motion:reduce){#tfProfileOverlay .tfpe-panel *{transition:none!important;animation:none!important}}
+
+/* V203 · Campos adicionales únicamente dentro de Crear cuenta. */
+#tfProfileOverlay #tf203Fields{display:grid!important;gap:12px!important;min-width:0!important}
+#tfProfileOverlay #tf203Fields .tf-profile-field{display:grid!important;gap:7px!important;margin:0!important;min-width:0!important}
+#tfProfileOverlay #tf203Fields :is(input:not([type=checkbox]),select){box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:46px!important;padding:10px 13px!important;border:1px solid #43678c!important;border-radius:12px!important;background:#15264a!important;color:#e7f4ff!important;font:600 13px system-ui,sans-serif!important}
+#tfProfileOverlay #tf203Fields input[readonly]{color:#bdd6ee!important}
+#tfProfileOverlay #tf203Fields label.tf203-consent{display:flex!important;gap:9px!important;align-items:flex-start!important;line-height:1.45!important;font:500 12px/1.45 system-ui,sans-serif!important;color:#c4d9ea!important}
+#tf203Locate{flex:0 0 18px!important;width:18px!important;height:18px!important;accent-color:#29dfdf!important}
+#tf203GeoNote{color:#adcbdf!important;font:500 11px/1.5 system-ui,sans-serif!important}
+
+/* V205: selector de género y detección en el formulario de alta. */
+#tfProfileOverlay #tf203Fields .tf205-gender{border:0;padding:0;margin:0;min-width:0}
+#tfProfileOverlay #tf203Fields .tf205-gender legend{padding:0;margin:0 0 8px;font-weight:700;color:#e6f3ff}
+#tfProfileOverlay #tf203Fields .tf205-gender-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#tfProfileOverlay #tf203Fields .tf205-gender-options label{position:relative;display:flex!important;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;min-width:0;border:1px solid #43678c;border-radius:12px;background:#15264a;color:#e7f4ff;font:700 12px system-ui,sans-serif;cursor:pointer}
+#tfProfileOverlay #tf203Fields .tf205-gender-options input[type=radio]{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;padding:0!important;margin:0!important;min-height:0!important;min-width:0!important}
+#tfProfileOverlay #tf203Fields .tf205-gender-options label:has(input:checked){border-color:#2ee8e5;background:#11576d;color:white;box-shadow:inset 0 0 0 1px #22d9da}
+#tfProfileOverlay #tf203Fields .tf205-gender-options label:has(input:focus-visible){outline:2px solid #a0f5ff;outline-offset:2px}
+#tfProfileOverlay #tf205Detect{min-height:44px;border:1px solid #42b3c7;border-radius:12px;background:#14506a;color:#e7faff;font:700 13px system-ui,sans-serif;cursor:pointer}
+#tfProfileOverlay #tf205Detect:disabled{opacity:.5;cursor:default}
+#tfProfileOverlay #tf203Fields .tf205-location{align-items:center!important}
+
+/* V207: modal de datos con el mismo sistema visual de edad. */
+#tfpePanel{margin:0!important;border:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important}
+#tfpePanel:not([open]),#tfpePanel[hidden],#tfpePanel .tfpe-form[hidden]{display:none!important}
+#tfpePanel::backdrop{background:#020616d9}
+#tfpePanel .tfpe-form{display:grid;gap:11px;min-width:0;text-align:left}
+#tfpePanel .tfpe-form input{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:54px!important;padding:12px!important;border:1px solid #438c9b!important;border-radius:14px!important;background:#071a36!important;color:#e7faff!important;font:600 16px system-ui,sans-serif!important}
+#tfpePanel .tfpe-form input:focus-visible{outline:2px solid #b6efff!important;outline-offset:2px!important}
+#tfpePanel .tfpe-form label{letter-spacing:.07em!important;text-align:center!important}
+#tfpePanel .tfpe-note{margin:0!important;font:500 12px/1.5 system-ui,sans-serif!important;color:#b9c6dc!important;text-align:center}
+#tfpePanel .tfpe-save{margin-top:7px}
+#tfpePanel .tfpe-message{min-height:15px;margin:12px 0 0!important;font:600 12px/1.5 system-ui,sans-serif!important;color:#b9c6dc!important}
+#tfpePanel .tfpe-message:empty{display:none!important}
+#tfpePanel .tfpe-message[data-tone=error]{color:#ffc0cc!important}
+#tfpePanel .tfpe-message[data-tone=ok]{color:#6df6bd!important}
+#tfpePanel #tfpeCancel{margin-top:12px!important}

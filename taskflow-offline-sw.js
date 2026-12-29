@@ -1,0 +1,73 @@
+/* Personal edition cache. Never cache accounts, tokens or API responses. */
+'use strict';
+importScripts('./taskflow-media.js');
+const RELEASE='personal-1.0.0';
+const base=new URL(self.registration.scope);
+const PREFIX='taskflow-personal:'+base.pathname+':';
+const CACHE=PREFIX+RELEASE;
+let allowedPromise;
+async function assetUrls(){
+ if(!allowedPromise)allowedPromise=(async()=>{
+  const cache=await caches.open(CACHE);
+  const url=new URL('offline-manifest.json',base).href;
+  let response=await cache.match(url);
+  if(!response){response=await fetch(url,{cache:'no-cache'});if(!response.ok||response.redirected)throw Error('OFFLINE_MANIFEST_UNAVAILABLE')}
+  const files=await response.json();
+  return new Set(files.map(path=>new URL(path,base).href));
+ })().catch(error=>{allowedPromise=null;throw error});
+ return allowedPromise;
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ const manifest=new URL('offline-manifest.json',base).href;
+ const response=await fetch(manifest,{cache:'reload'});
+ if(!response.ok||response.redirected)throw Error('OFFLINE_MANIFEST_UNAVAILABLE');
+ await cache.put(manifest,response);
+ const files=[...await assetUrls()];
+ // A failed dependency must not activate an incomplete offline version.
+ for(let i=0;i<files.length;i+=6){
+  await Promise.all(files.slice(i,i+6).map(async url=>{
+   const r=await fetch(url,{cache:'reload',credentials:'same-origin'});
+   if(!r.ok||r.redirected)throw Error('OFFLINE_ASSET_UNAVAILABLE '+new URL(url).pathname);
+   await cache.put(url,r);
+  }));
+ }
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const names=await caches.keys();
+ await Promise.all(names.filter(name=>name.startsWith(PREFIX)&&name!==CACHE).map(name=>caches.delete(name)));
+ await self.clients.claim();
+})()));
+async function serve(request){
+ const requested=new URL(request.url);
+ const normalized=requested.origin+requested.pathname;
+ const assets=await assetUrls();
+ const navigation=request.mode==='navigate'&&(requested.pathname===base.pathname||requested.pathname===new URL('index.html',base).pathname);
+ if(!navigation&&!assets.has(normalized))return fetch(request);
+ const cache=await caches.open(CACHE);
+ const key=navigation?new URL('index.html',base).href:normalized;
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+ try{
+  const response=await fetch(request,{signal:ctl.signal,cache:'no-cache'});
+  if(response.redirected||!response.ok||response.status===206)return response;
+  if(response.type==='basic'&&!requested.searchParams.has('_vercel_sso_nonce')){
+   try{await cache.put(key,response.clone())}catch(_){}
+  }
+  return response;
+ }catch(_){}finally{clearTimeout(timer)}
+ return await cache.match(key)||Response.error();
+}
+self.addEventListener('fetch',event=>{
+ if(event.request.method!=='GET')return;
+ const url=new URL(event.request.url);
+ if(url.origin!==base.origin||!url.pathname.startsWith(base.pathname))return;
+ // The cache allowlist contains static application files only.
+ if(url.pathname.includes('/audio/')&&url.pathname.endsWith('.mp3')){
+  event.respondWith((async()=>{
+   const cache=await caches.open(CACHE);
+   const cachedFetch=async path=>await cache.match(String(path))||fetch(path);
+   return await self.TaskFlowPersonalMedia.response(event.request,{},cachedFetch)||serve(event.request);
+  })());
+ }else event.respondWith(serve(event.request));
+});

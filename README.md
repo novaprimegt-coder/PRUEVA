@@ -1,35 +1,24 @@
-# Restaurante El Sol del Pueblo — V1.11.2
+# TaskFlow Personal 1.0.0
 
-Sitio web de demostración para Restaurante El Sol del Pueblo, Chiantla, Huehuetenango.
+Esta rama contiene la edición personal de TaskFlow 12.36. El origen es `novaprimegt-coder/TaskFlow_Sistem` en la revisión `8c505059a390c4b2734d2dec1b4d626143dbfe7a`. La rama principal de PRUEVA mantiene la demostración anterior.
 
-## Archivos publicados
+## Uso
 
-- `index.html`: página principal (conservada sin cambios), con información del restaurante, fotografías, carrusel de «El lugar y los sabores», fondo animado y consulta de reservaciones.
-- `carta.html`: carta digital independiente V1.11.2, con cinco categorías: Desayunos, Almuerzos, Cenas, Postres y Bebidas.
+Abre la dirección protegida del proyecto de Vercel. Si Vercel solicita acceso, usa la cuenta propietaria del proyecto. En TaskFlow abre el perfil y entra con tu cuenta habitual para recuperar tus datos. El uso local sin conexión requiere una primera carga completa en ese dispositivo. En dispositivos compartidos, ten presente que el navegador conserva los datos locales.
 
-## Actualización V1.11.2
+La copia usa el mismo proyecto Firebase `taskflow-b0ece`, la misma autenticación y el mismo espacio por usuario. Los cambios sincronizados, los reinicios y la eliminación de la cuenta afectan también al sistema original. Las preferencias de esta edición solo modifican los datos de uso personal. Los campos exclusivos de la aplicación original se conservan al guardar las preferencias.
 
-- Presentación de platillos mediante galería curva inspirada en `CircularGallery`: renderizado WebGL2 y alternativa visual para navegadores incompatibles.
-- Desplazamiento táctil, ratón, controles y navegación por teclado.
-- Se conserva el acceso «Volver a la página», dirigido a `index.html#menu`.
-- Se mantienen los 20 registros de categoría-producto de la versión anterior y las consultas por WhatsApp.
-- No existe botón «Toda la carta». No se añadieron nombres, precios ni fotografías de platillos sin confirmar.
-- La galería utiliza portadas tipográficas para evitar asociar fotografías no verificadas con productos.
+## Funciones
 
-Ambos HTML son autocontenidos respecto a sus estilos y scripts propios; las tipografías web pueden requerir conexión a Internet.
+- Hábitos, tareas, cursos, categorías, búsqueda y rutinas sin cuotas por plan.
+- Progreso, rangos, recompensas, las cinco rutinas originales y el presupuesto 50/30/20.
+- Historial financiero y de canjes sin recortes automáticos en esta edición.
+- Importación y exportación de rutinas JSON, sonidos, perfil y recuperación de cuenta.
 
-**Aviso:** Los productos, precios, disponibilidad de cenas y reservas deben confirmarse con el restaurante. Las restricciones de copia y zoom no garantizan impedir capturas o descarga de recursos.
+Se retiraron los anuncios, la segmentación publicitaria, los planes de pago, el procesamiento de compras, las comunidades, las cuentas comerciales y la venta de rutinas. Se mantienen las reglas de progreso, las validaciones de formato y las protecciones de cuenta. La capacidad depende del dispositivo, Firebase y Vercel.
 
-**Repositorio:** `novaprimegt-coder/PRUEVA` · **Rama:** `main`.
+## Ejecución
 
-## Corrección V1.11.2
-- Se mantiene exclusivamente el selector de las cinco categorías, sin el botón «Toda la carta».
-- El botón «Volver al sitio» y el logotipo regresan a la portada principal sin el ancla `#menu`.
-- En caso de que el navegador conserve la versión anterior, abrir `carta.html?v=1.11.1` para solicitar una copia actualizada.
+Con Node.js ejecuta `node build.mjs` desde esta carpeta. El directorio `dist` contiene la aplicación y su entrada `index.html`. Sírvelo por HTTPS o en localhost. El proceso comprueba los recursos locales y la integridad de los archivos de audio. La caché sin conexión solo incluye recursos estáticos de la copia.
 
-## Corrección de origen V1.11.2
-- Causa identificada: el `index.html` anterior contenía un script de demostración que generaba una carta antigua mediante `Blob` y reemplazaba sus enlaces. Ese script se retiró.
-- Los tres accesos desde la portada ahora abren `carta-v112.html`, una ruta nueva sin la caché de la carta anterior.
-- `carta.html` también está corregida, sin el botón «Toda la carta», conservando las cinco categorías.
-- «Volver al sitio» y el logotipo regresan a `https://novaprimegt-coder.github.io/PRUEVA/index.html?v=1.11.2`, evitando las rutas `blob:` y los anclajes antiguos.
-- Sin cambios en productos, diseño de la carta ni animaciones existentes.
+Este repositorio es público. La protección de acceso corresponde al proyecto de Vercel. Mantén habilitada la autenticación de Vercel en todos los despliegues. No guardes credenciales administrativas, sesiones, datos personales ni archivos de configuración privados en el repositorio.

@@ -1,0 +1,20 @@
+[
+  {
+    "path": "audio/Vídeo corto de TaskFlow con ♬ sonido original(MP3).mp3",
+    "type": "audio/mpeg",
+    "size": 16173676,
+    "sha256": "bc32b933aa7dfc4bc1e15aa8cec80b16bbe648f0c0a0aca2eda325fd5e9ff0eb",
+    "parts": [
+      {
+        "path": "audio/bundles/taskflow-original-01.part",
+        "size": 8388608,
+        "sha256": "551095f18d66ace06df9681db75f22ef973886e7d3be835c50b69cec87a9dd25"
+      },
+      {
+        "path": "audio/bundles/taskflow-original-02.part",
+        "size": 7785068,
+        "sha256": "e4b6bb9d71615b2ac6f8744594b94fd067b223e17d206b2f0fe98d26c20606b2"
+      }
+    ]
+  }
+]
