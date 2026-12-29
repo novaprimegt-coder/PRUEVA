@@ -70,5 +70,8 @@
   "taskflow-visual-v214.css",
   "spiritual-core.mjs",
   "spiritual-guide.mjs",
-  "spiritual-guide.css"
+  "spiritual-guide.css",
+  "assets/spiritual/lora.woff2",
+  "assets/spiritual/manrope.woff2",
+  "assets/spiritual/FONT-LICENSES.txt"
 ]

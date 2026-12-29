@@ -1,7 +1,7 @@
 /* Personal edition. No advertising, commercial memberships or social services. */
 (() => {
  'use strict';
- window.TaskFlowPersonal=Object.freeze({edition:'personal',release:'1.1.1',firebaseProject:'taskflow-b0ece'});
+ window.TaskFlowPersonal=Object.freeze({edition:'personal',release:'1.2.0',firebaseProject:'taskflow-b0ece'});
  // Keep application initialization independent of optional offline preparation.
  async function prepareOffline(){
   if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
