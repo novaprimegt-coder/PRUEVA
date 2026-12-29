@@ -73,5 +73,6 @@
   "spiritual-guide.css",
   "assets/spiritual/lora.woff2",
   "assets/spiritual/manrope.woff2",
-  "assets/spiritual/FONT-LICENSES.txt"
+  "assets/spiritual/FONT-LICENSES.txt",
+  "spiritual-conversation.mjs"
 ]

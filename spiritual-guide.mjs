@@ -1,6 +1,7 @@
-import {BOOKS,TOPICS,readBible,ref,identify,picks,lookup,crisis,reflection,contextualReply} from './spiritual-core.mjs?v=1.2.0';
+import {BOOKS,TOPICS,readBible,ref,lookup,reflection} from './spiritual-core.mjs?v=1.2.1';
+import {newConversation,respondConversation} from './spiritual-conversation.mjs?v=1.2.1';
 const $=id=>document.getElementById(id);
-let uid=null,state=null,bible=null,loading=null,chatTurn=0,lastTopic='general',epoch=0,dialog,reflectionDialog,tab='chat';
+let uid=null,state=null,bible=null,loading=null,conversation=newConversation(),epoch=0,dialog,reflectionDialog,tab='chat';
 const key=u=>'tf_personal_spiritual_v1:'+u;
 const initial=()=>({seen:false,remember:false,daily:false,day:'',topics:{},last:'general'});
 function load(u){try{return {...initial(),...JSON.parse(localStorage.getItem(key(u))||'{}')}}catch{return initial()}}
@@ -24,17 +25,25 @@ function message(text,verses=[],who='guide',answer=null){
   const name=el('div',null,'sg-message-name'),avatar=el('span',null,'sg-message-avatar');avatar.innerHTML=icon.book;
   name.append(avatar,el('span','Guía espiritual'));content.append(name);
  }
- p.append(el('div',text,'sg-message-text'));
- for(const v of verses)p.append(quote(v));
- if(answer?.item){
-  const item=answer.item,storyCard=el('div',null,'sg-response-story');
-  storyCard.append(el('span','HISTORIA BÍBLICA','sg-eyebrow'),el('h3',item.title),el('p',item.story),el('cite',item.source));
-  const action=el('div',null,'sg-response-action');action.append(el('span','UN PASO PARA HOY','sg-eyebrow'),el('p',item.step));
-  p.append(storyCard,action);
+ // Short paragraphs improve scanning without changing scripture wording.
+ const copy=el('div',null,'sg-message-text');
+ for(const part of String(text).split(/\n\s*\n/))copy.append(el('p',part));
+ p.append(copy);
+ if(verses.length){
+  if(verses.length===1)p.append(quote(verses[0]));
+  else{const d=el('details',null,'sg-extra-passage');d.append(el('summary','Leer pasaje bíblico · '+verses.length+' versículos'));for(const v of verses)d.append(quote(v));p.append(d)}
  }
+ if(answer?.item){
+  const item=answer.item,details=el('details',null,'sg-response-story');
+  const summary=el('summary',null,'sg-story-summary');
+  const summaryText=el('span',null,'sg-story-summary-text');summaryText.append(el('span','HISTORIA BÍBLICA','sg-eyebrow'),el('span',item.title,'sg-story-title'));summary.append(summaryText,el('span','＋','sg-story-plus'));
+  const body=el('div',null,'sg-story-body');body.append(el('p',item.story),el('cite',item.source));
+  details.append(summary,body);p.append(details);
+ }
+ const step=answer?.step||answer?.item?.step;
+ if(step){const action=el('div',null,'sg-response-action');action.append(el('span','PARA TI, HOY','sg-eyebrow'),el('p',step));p.append(action)}
  if(answer?.question)p.append(el('p',answer.question,'sg-response-question'));
  content.append(p);row.append(content);$('sgLog').append(row);
- // Leave the beginning of a new answer visible, rather than jumping past it.
  if(who==='guide'&&answer){requestAnimationFrame(()=>{if(row.isConnected){const log=$('sgLog');log.scrollTop+=row.getBoundingClientRect().top-log.getBoundingClientRect().top-10}})}
  else $('sgLog').scrollTop=$('sgLog').scrollHeight;
 }
@@ -68,10 +77,10 @@ async function renderReflection(){
 }
 function onAuth(){
  const next=window.TaskFlowFirebase?.getUser()?.uid||null;if(next===uid)return;
- epoch++;if(dialog?.open)dialog.close();if(reflectionDialog?.open)reflectionDialog.close();uid=next;state=uid?load(uid):null;chatTurn=0;lastTopic=state?.remember?state.last:'general';
+ epoch++;if(dialog?.open)dialog.close();if(reflectionDialog?.open)reflectionDialog.close();uid=next;state=uid?load(uid):null;conversation=newConversation();
  $('sgLog').replaceChildren();$('sgInput').value='';$('sgSearch').value='';$('sgReader').replaceChildren();$('sgSend').disabled=false;
  if(!uid)return;
- message('Cuéntame qué estás viviendo. Podemos encontrar un pasaje, conocer su historia y reflexionar sobre un paso concreto para tu situación.');
+ message('Estoy aquí para escucharte. Cuéntame qué ocurrió o qué necesitas. Podemos hablarlo con calma y encontrar una enseñanza bíblica que tenga sentido para tu situación.');
  if(!state.seen||(state.daily&&state.day!==day())){
   const authUid=uid;
   // Mark only after the modal is actually shown; avoid racing sign-out or onboarding.
@@ -79,22 +88,16 @@ function onAuth(){
  }
 }
 async function send(ev){
- ev.preventDefault();const input=$('sgInput'),value=input.value.trim();if(!uid||!value)return;
- const u=uid,e=epoch;input.value='';message(value,[],'user');
- if(crisis(value)){message('Lamento que estés pasando por una situación tan difícil. Si existe peligro inmediato, busca ayuda de emergencia local y contacta a una persona de confianza ahora. No tienes que enfrentarlo sin apoyo. Esta guía espiritual no reemplaza asistencia profesional.');return}
- $('sgSend').disabled=true;
- try{const b=await bibleReady();if(u!==uid||e!==epoch)return;
-  let t=identify(value);
-  const isCitation=Object.entries(BOOKS).some(([code,name])=>new RegExp('^(?:'+code+'|'+name+')\\s+\\d','i').test(value));
-  if(t==='general'&&lastTopic!=='general'&&/^(si|sí|no|y|pero|entonces|como|cómo|gracias|me cuesta|no se|no sé)\b/i.test(value))t=lastTopic;
-  lastTopic=t;if(state.remember&&t!=='general'){state.last=t;state.topics[t]=(state.topics[t]||0)+1;save()}
-  if(isCitation){
-   const explicit=lookup(b,value).filter(v=>v.text);
-   if(explicit.length){message('Este es el pasaje solicitado, en la Reina-Valera 1909:',explicit);return}
-   message('No encontré esa cita exacta. Comprueba el libro, capítulo y versículo.');return;
+ ev.preventDefault();const input=$('sgInput'),value=input.value.trim();if(!uid||!value||$('sgSend').disabled)return;
+ const u=uid,e=epoch;input.value='';message(value,[],'user');$('sgSend').disabled=true;
+ try{
+  const b=await bibleReady();if(u!==uid||e!==epoch)return;
+  const answer=respondConversation(b,value,conversation);
+  conversation=answer.context;
+  if(state.remember&&answer.topic!=='general'&&!answer.clarify){
+   state.last=answer.topic;state.topics[answer.topic]=(state.topics[answer.topic]||0)+1;save();
   }
-  const answer=contextualReply(b,value,t,chatTurn++);
-  message(answer.intro,answer.item?[answer.item.verse]:[],'guide',answer);
+  message(answer.text,answer.verses,'guide',answer);
  }catch{if(u===uid)message('No pude consultar el texto bíblico en este momento. Inténtalo de nuevo cuando esté disponible.')}finally{if(u===uid&&e===epoch)$('sgSend').disabled=false}
 }
 async function renderChapter(){
@@ -121,7 +124,7 @@ function init(){
  <nav class="sg-tools" aria-label="Secciones de la guía"><button id="sgTab-chat" type="button" aria-label="Conversar">${icon.chat}<span>Conversar</span></button><button id="sgTab-bible" type="button" aria-label="Biblia">${icon.book}<span>Biblia</span></button><button id="sgTab-settings" type="button" aria-label="Preferencias">${icon.settings}<span>Ajustes</span></button></nav>
  <section id="sg-chat" class="sg-chat-pane"><div class="sg-chat-intro"><span class="sg-mini-seal">${icon.book}</span><div><strong>Fe en tu vida cotidiana</strong><p>Reflexiones de la Reina-Valera 1909</p></div><span class="sg-private-dot">PRIVADO</span></div><div id="sgLog" class="sg-log" role="log" aria-live="polite"></div><form id="sgForm" class="sg-form"><div class="sg-composer"><textarea id="sgInput" required aria-label="Escribe tu mensaje" placeholder="Cuéntame qué estás viviendo…" rows="2"></textarea><button id="sgSend" class="sg-send" type="submit" aria-label="Enviar mensaje">${icon.send}</button></div><p class="sg-composer-note">Orientación bíblica local · No sustituye ayuda profesional.</p></form></section>
  <section id="sg-bible" class="sg-subpage sg-bible-page" hidden><div class="sg-reader-banner"><span class="sg-eyebrow">TU BIBLIA</span><h3>La Palabra</h3><p>Reina-Valera 1909 · 66 libros</p>${dawn}</div><div class="sg-reader-controls"><div class="sg-reader-nav"><label>Libro<select id="sgBook"></select></label><label>Capítulo<select id="sgChapter"></select></label></div><form id="sgSearchForm"><label for="sgSearch">Buscar en toda la Biblia</label><div class="sg-search-field"><input id="sgSearch" placeholder="Ej. Salmos 91:1"><button type="submit" aria-label="Buscar en la Biblia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button></div></form></div><div id="sgReader"></div><p class="sg-source-note">Texto de dominio público · Fuente: eBible.org</p></section>
- <section id="sg-settings" class="sg-subpage sg-settings-page" hidden><div class="sg-settings-intro"><span class="sg-eyebrow">TU EXPERIENCIA</span><h3>Una guía a tu ritmo</h3><p>Elige qué recordar y cuándo recibir inspiración.</p></div><div class="sg-privacy-card"><span class="sg-mini-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Privacidad por diseño</b><p>Orientación temática local, no IA generativa. Tus conversaciones no se envían a terceros y se borran al recargar o cerrar sesión.</p></div></div><span class="sg-group-title">PERSONALIZACIÓN</span><div class="sg-settings-group"><label class="sg-toggle-row"><span><b>Memoria de temas</b><small>Recuerda solo los temas generales en este dispositivo.</small></span><input id="sgRemember" type="checkbox" role="switch"><i class="sg-switch" aria-hidden="true"></i></label><label class="sg-toggle-row"><span><b>Reflexión diaria</b><small>Al primer acceso de cada día, si lo activas.</small></span><input id="sgDaily" type="checkbox" role="switch"><i class="sg-switch" aria-hidden="true"></i></label></div><span class="sg-group-title">ACCIONES</span><div class="sg-settings-group"><button id="sgViewReflection" class="sg-settings-action" type="button"><span>${icon.book}</span><div><b>Ver reflexión</b><small>Lee el mensaje y la historia del día.</small></div><i aria-hidden="true">›</i></button><button id="sgErase" class="sg-settings-action sg-danger" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></svg></span><div><b>Borrar conversación y temas</b><small>Elimina la memoria de esta guía.</small></div><i aria-hidden="true">›</i></button></div><p id="sgSettingsStatus" class="sg-muted" aria-live="polite"></p></section>
+ <section id="sg-settings" class="sg-subpage sg-settings-page" hidden><div class="sg-settings-intro"><span class="sg-eyebrow">TU EXPERIENCIA</span><h3>Una guía a tu ritmo</h3><p>Elige qué recordar y cuándo recibir inspiración.</p></div><div class="sg-privacy-card"><span class="sg-mini-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3 20 6v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Privacidad por diseño</b><p>La guía entiende los temas y el contexto mediante reglas locales, no IA generativa. Recuerda la conversación durante esta sesión; se borra al recargar o cerrar sesión.</p></div></div><span class="sg-group-title">PERSONALIZACIÓN</span><div class="sg-settings-group"><label class="sg-toggle-row"><span><b>Memoria de temas</b><small>Recuerda solo los temas generales en este dispositivo.</small></span><input id="sgRemember" type="checkbox" role="switch"><i class="sg-switch" aria-hidden="true"></i></label><label class="sg-toggle-row"><span><b>Reflexión diaria</b><small>Al primer acceso de cada día, si lo activas.</small></span><input id="sgDaily" type="checkbox" role="switch"><i class="sg-switch" aria-hidden="true"></i></label></div><span class="sg-group-title">ACCIONES</span><div class="sg-settings-group"><button id="sgViewReflection" class="sg-settings-action" type="button"><span>${icon.book}</span><div><b>Ver reflexión</b><small>Lee el mensaje y la historia del día.</small></div><i aria-hidden="true">›</i></button><button id="sgErase" class="sg-settings-action sg-danger" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/></svg></span><div><b>Borrar conversación y temas</b><small>Elimina la memoria de esta guía.</small></div><i aria-hidden="true">›</i></button></div><p id="sgSettingsStatus" class="sg-muted" aria-live="polite"></p></section>
  </div>`;
  document.body.append(dialog);$('sgBook').replaceChildren(...Object.entries(BOOKS).map(([k,v])=>new Option(v,k)));
  button.addEventListener('click',()=>open('chat'));$('sgClose').onclick=()=>dialog.close();$('sgViewReflection').onclick=()=>openReflection();
@@ -129,7 +132,7 @@ function init(){
  $('sgForm').addEventListener('submit',send);$('sgBook').onchange=()=>{$('sgChapter').value='1';void renderChapter()};$('sgChapter').onchange=()=>void renderChapter();$('sgSearchForm').addEventListener('submit',search);
  $('sgRemember').onchange=()=>{if(!uid)return;state.remember=$('sgRemember').checked;if(!state.remember){state.last='general';state.topics={}}save()};
  $('sgDaily').onchange=()=>{if(!uid)return;state.daily=$('sgDaily').checked;state.day=day();save()};
- $('sgErase').onclick=()=>{if(!uid)return;epoch++;state.topics={};state.last='general';lastTopic='general';chatTurn=0;save();$('sgLog').replaceChildren();$('sgInput').value='';$('sgSend').disabled=false;$('sgSettingsStatus').textContent='Conversación y temas borrados.'};
+ $('sgErase').onclick=()=>{if(!uid)return;epoch++;state.topics={};state.last='general';conversation=newConversation();save();$('sgLog').replaceChildren();$('sgInput').value='';$('sgSend').disabled=false;$('sgSettingsStatus').textContent='Conversación y temas borrados.'};
  document.addEventListener('taskflow:firebase-auth-changed',onAuth);onAuth();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
