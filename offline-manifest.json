@@ -75,5 +75,8 @@
   "assets/spiritual/manrope.woff2",
   "assets/spiritual/FONT-LICENSES.txt",
   "spiritual-conversation.mjs",
-  "spiritual-confession.mjs"
+  "spiritual-confession.mjs",
+  "manifest.webmanifest",
+  "assets/pwa/taskflow-192.png",
+  "assets/pwa/taskflow-512.png"
 ]

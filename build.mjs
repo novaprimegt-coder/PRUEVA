@@ -29,6 +29,19 @@ for(const asset of await load('media-manifest.json')){
  await writeFile(await target(asset.path),audio);
 }
 await integrateSpiritual(source,dest);
+// Installable PWA metadata stays isolated from the original TaskFlow source.
+const entry=new URL('index.html',dest);
+const original=await readFile(entry,'utf8');
+if(!original.includes('</head>'))throw Error('Entrada PWA no válida');
+await writeFile(entry,original.replace('taskflow-personal.js?v=1.0.1','taskflow-personal.js?v=1.2.4').replace('</head>',[
+ '<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">',
+ '<link rel="icon" type="image/png" sizes="192x192" href="./assets/pwa/taskflow-192.png">',
+ '<link rel="apple-touch-icon" href="./assets/pwa/taskflow-192.png">',
+ '<meta name="apple-mobile-web-app-capable" content="yes">',
+ '<meta name="apple-mobile-web-app-title" content="TaskFlow Personal">',
+ '</head>'
+].join('\n')));
+
 const auth=await readFile(new URL('taskflow-firebase-v108.js',dest),'utf8');
 const project=auth.match(/projectId:'([^']+)'/)?.[1];
 if(project!=='taskflow-b0ece')throw Error('Proyecto Firebase incorrecto');
