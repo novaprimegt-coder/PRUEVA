@@ -231,3 +231,6 @@
 @media(hover:hover){#tfSpiritualGuide .sg-reader-trigger:hover,#tfSpiritualGuide .sg-book-option:not([aria-pressed="true"]):hover,#tfSpiritualGuide .sg-chapter-option:not([aria-pressed="true"]):hover{background:#eff2e8!important;border-color:#9daf95!important}}
 @media(min-width:560px){#tfSpiritualGuide .sg-book-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:370px){#tfSpiritualGuide .sg-picker-header{padding:15px!important}#tfSpiritualGuide .sg-picker-meta{padding-inline:13px}#tfSpiritualGuide .sg-picker-options{padding-inline:13px}#tfSpiritualGuide .sg-chapter-grid{gap:7px}}
+
+/* 1.2.3 — long messages remain editable and scrollable; no character cap. */
+#tfSpiritualGuide #sgInput{max-height:180px!important;overflow-y:auto!important;overscroll-behavior:contain}

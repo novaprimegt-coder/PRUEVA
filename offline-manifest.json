@@ -74,5 +74,6 @@
   "assets/spiritual/lora.woff2",
   "assets/spiritual/manrope.woff2",
   "assets/spiritual/FONT-LICENSES.txt",
-  "spiritual-conversation.mjs"
+  "spiritual-conversation.mjs",
+  "spiritual-confession.mjs"
 ]

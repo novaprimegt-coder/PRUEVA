@@ -12,7 +12,7 @@ export async function integrateSpiritual(source,dest){
  const bible=readBible(raw.toString('utf8'));await writeFile(new URL('rv1909.txt',dest),raw);
  const html=new URL('index.html',dest),original=await readFile(html,'utf8');
  if(!original.includes('</body>'))throw Error('Entrada no válida');
- await writeFile(html,original.replace('</body>','<link rel="stylesheet" href="./spiritual-guide.css?v=1.2.2"><script type="module" src="./spiritual-guide.mjs?v=1.2.2"></script>\n</body>'));
+ await writeFile(html,original.replace('</body>','<link rel="stylesheet" href="./spiritual-guide.css?v=1.2.3"><script type="module" src="./spiritual-guide.mjs?v=1.2.3"></script>\n</body>'));
  const path=new URL('offline-manifest.json',dest),manifest=JSON.parse(await readFile(path,'utf8'));if(!manifest.includes('rv1909.txt'))manifest.push('rv1909.txt');await writeFile(path,JSON.stringify(manifest,null,2)+'\n');
  console.log('Guía espiritual: '+bible.all.length+' registros de 66 libros verificados');
 }

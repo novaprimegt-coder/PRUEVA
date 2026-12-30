@@ -1,5 +1,5 @@
-import {BOOKS,TOPICS,norm,readBible,ref,lookup,reflection} from './spiritual-core.mjs?v=1.2.1';
-import {newConversation,respondConversation} from './spiritual-conversation.mjs?v=1.2.1';
+import {BOOKS,TOPICS,norm,readBible,ref,lookup,reflection} from './spiritual-core.mjs?v=1.2.3';
+import {newConversation,respondConversation} from './spiritual-conversation.mjs?v=1.2.3';
 const $=id=>document.getElementById(id);
 let uid=null,state=null,bible=null,loading=null,conversation=newConversation(),epoch=0,dialog,reflectionDialog,tab='chat';
 let selectedBook=Object.keys(BOOKS)[0],selectedChapter=1,chapterIndex=null,pickerMode=null;
@@ -79,7 +79,7 @@ async function renderReflection(){
 function onAuth(){
  const next=window.TaskFlowFirebase?.getUser()?.uid||null;if(next===uid)return;
  epoch++;if($('sgPicker')?.open)$('sgPicker').close();if(dialog?.open)dialog.close();if(reflectionDialog?.open)reflectionDialog.close();uid=next;state=uid?load(uid):null;conversation=newConversation();
- $('sgLog').replaceChildren();$('sgInput').value='';$('sgSearch').value='';$('sgReader').replaceChildren();$('sgSend').disabled=false;
+ $('sgLog').replaceChildren();$('sgInput').value='';resizeComposer();$('sgSearch').value='';$('sgReader').replaceChildren();$('sgSend').disabled=false;
  if(!uid)return;
  message('Estoy aquí para escucharte. Cuéntame qué ocurrió o qué necesitas. Podemos hablarlo con calma y encontrar una enseñanza bíblica que tenga sentido para tu situación.');
  if(!state.seen||(state.daily&&state.day!==day())){
@@ -90,7 +90,7 @@ function onAuth(){
 }
 async function send(ev){
  ev.preventDefault();const input=$('sgInput'),value=input.value.trim();if(!uid||!value||$('sgSend').disabled)return;
- const u=uid,e=epoch;input.value='';message(value,[],'user');$('sgSend').disabled=true;
+ const u=uid,e=epoch;input.value='';resizeComposer();message(value,[],'user');$('sgSend').disabled=true;
  try{
   const b=await bibleReady();if(u!==uid||e!==epoch)return;
   const answer=respondConversation(b,value,conversation);
@@ -162,6 +162,7 @@ async function renderChapter(){
  }catch{if(uid===u)reader.textContent='No se pudo cargar la Biblia. Vuelve a intentarlo.'}
 }
 async function search(ev){ev.preventDefault();const u=uid,e=epoch,q=$('sgSearch').value.trim();if(!q)return;try{const b=await bibleReady();if(u!==uid||e!==epoch||tab!=='bible')return;const found=lookup(b,q);$('sgReader').replaceChildren(el('h3','Resultados de búsqueda'),...(found.length?found.map(quote):[el('p','No encontré coincidencias. Prueba un libro, capítulo o palabra distinta.')]))}catch{$('sgReader').textContent='No se pudo consultar el texto.'}}
+function resizeComposer(){const input=$('sgInput');if(!input)return;input.style.height='auto';input.style.height=Math.min(input.scrollHeight,180)+'px'}
 function init(){
  if($('tfSpiritualGuide'))return;
  const button=el('button',null,'quick-action-btn');button.id='tfSpiritualEntry';button.type='button';button.innerHTML='<span class="quick-action-icon" aria-hidden="true">'+icon.book+'</span><span>Guía espiritual</span>';
@@ -184,10 +185,10 @@ function init(){
  document.body.append(dialog);syncReaderControls();
  button.addEventListener('click',()=>open('chat'));$('sgClose').onclick=()=>dialog.close();$('sgViewReflection').onclick=()=>openReflection();
  for(const n of ['chat','bible','settings'])$('sgTab-'+n).onclick=()=>showTab(n);
- $('sgForm').addEventListener('submit',send);$('sgBook').onclick=()=>void openPicker('book');$('sgChapter').onclick=()=>void openPicker('chapter');$('sgPickerClose').onclick=()=>$('sgPicker').close();$('sgBookFilter').oninput=()=>{paintPicker();$('sgPickerOptions').scrollTop=0};$('sgPicker').addEventListener('close',()=>{$('sgBook').setAttribute('aria-expanded','false');$('sgChapter').setAttribute('aria-expanded','false')});$('sgPicker').addEventListener('click',ev=>{if(ev.target===$('sgPicker'))$('sgPicker').close()});dialog.addEventListener('close',()=>{if($('sgPicker').open)$('sgPicker').close()});$('sgSearchForm').addEventListener('submit',search);
+ $('sgInput').addEventListener('input',resizeComposer);$('sgForm').addEventListener('submit',send);$('sgBook').onclick=()=>void openPicker('book');$('sgChapter').onclick=()=>void openPicker('chapter');$('sgPickerClose').onclick=()=>$('sgPicker').close();$('sgBookFilter').oninput=()=>{paintPicker();$('sgPickerOptions').scrollTop=0};$('sgPicker').addEventListener('close',()=>{$('sgBook').setAttribute('aria-expanded','false');$('sgChapter').setAttribute('aria-expanded','false')});$('sgPicker').addEventListener('click',ev=>{if(ev.target===$('sgPicker'))$('sgPicker').close()});dialog.addEventListener('close',()=>{if($('sgPicker').open)$('sgPicker').close()});$('sgSearchForm').addEventListener('submit',search);
  $('sgRemember').onchange=()=>{if(!uid)return;state.remember=$('sgRemember').checked;if(!state.remember){state.last='general';state.topics={}}save()};
  $('sgDaily').onchange=()=>{if(!uid)return;state.daily=$('sgDaily').checked;state.day=day();save()};
- $('sgErase').onclick=()=>{if(!uid)return;epoch++;state.topics={};state.last='general';conversation=newConversation();save();$('sgLog').replaceChildren();$('sgInput').value='';$('sgSend').disabled=false;$('sgSettingsStatus').textContent='Conversación y temas borrados.'};
+ $('sgErase').onclick=()=>{if(!uid)return;epoch++;state.topics={};state.last='general';conversation=newConversation();save();$('sgLog').replaceChildren();$('sgInput').value='';resizeComposer();$('sgSend').disabled=false;$('sgSettingsStatus').textContent='Conversación y temas borrados.'};
  document.addEventListener('taskflow:firebase-auth-changed',onAuth);onAuth();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

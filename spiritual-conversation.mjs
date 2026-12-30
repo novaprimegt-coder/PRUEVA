@@ -1,6 +1,7 @@
 /* Conversation logic is entirely local. Context is held in memory only and reset
    on account change, reload or manual erasure. No LLM or external service. */
-import {BOOKS,TOPICS,STORIES,norm,identify,lookup,ref,crisis} from './spiritual-core.mjs?v=1.2.1';
+import {BOOKS,TOPICS,STORIES,norm,identify,lookup,ref,crisis} from './spiritual-core.mjs?v=1.2.3';
+import {spiritualConfession} from './spiritual-confession.mjs?v=1.2.3';
 const initial=()=>({topic:'general',situation:'',focus:'',pending:'',turn:0,lastText:'',lastVerse:'',lastStory:'',lastQuestion:'',mentions:[]});
 export const newConversation=initial;
 const clean=s=>norm(s).replace(/[¿?¡!.,;:]/g,' ').replace(/\s+/g,' ').trim();
@@ -61,6 +62,7 @@ export function respondConversation(bible,raw,previous=initial()){
   if(/^(no|aun no)/.test(s))return R({text:'Busca un lugar seguro y pide ayuda inmediata a una persona de confianza o a emergencias. Si puedes, aléjate de quien te amenaza.',pending:'seguridad',question:'¿Hay alguien cerca a quien puedas acudir?'});
   return R({text:'Me alegra que estés a salvo. Si la situación continúa siendo difícil, no la afrontes sin apoyo. Puedes contarme qué te preocupa.',pending:''});
  }
+ const confession=spiritualConfession(bible,raw,ctx);if(confession)return R(confession);
  const isStory=/\b(historia|relato|ejemplo biblico|personaje biblico)\b/.test(s)&&/\b(cuenta|dame|quiero|muestra|otra|historia|relato)\b/.test(s);
  if(isStory){
   let t=identify(raw);if(t==='general')t=ctx.topic;
