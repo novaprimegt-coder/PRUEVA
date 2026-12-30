@@ -1,11 +1,20 @@
 /* Personal edition cache. Never cache accounts, tokens or API responses. */
 'use strict';
 importScripts('./taskflow-media.js');
-const RELEASE='personal-1.2.4';
+const RELEASE='personal-1.2.4-sec1';
 const base=new URL(self.registration.scope);
 const PREFIX='taskflow-personal:'+base.pathname+':';
 const CACHE=PREFIX+RELEASE;
 let allowedPromise;
+// Only cache expected static response bodies; query-specific responses never replace a canonical asset.
+function cacheableStatic(response,requested){
+ if(!response.ok||response.redirected||response.status===206||response.type!=='basic')return false;
+ if(requested.search)return false;
+ const actual=new URL(response.url),isHtml=requested.pathname===base.pathname||requested.pathname===new URL('index.html',base).pathname;
+ if(actual.origin!==requested.origin||actual.pathname!==requested.pathname)return false;
+ const html=/^text\/html(?:\s*;|$)/i.test(response.headers.get('content-type')||'');
+ return html===isHtml;
+}
 async function assetUrls(){
  if(!allowedPromise)allowedPromise=(async()=>{
   const cache=await caches.open(CACHE);
@@ -28,7 +37,8 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  for(let i=0;i<files.length;i+=6){
   await Promise.all(files.slice(i,i+6).map(async url=>{
    const r=await fetch(url,{cache:'reload',credentials:'same-origin'});
-   if(!r.ok||r.redirected)throw Error('OFFLINE_ASSET_UNAVAILABLE '+new URL(url).pathname);
+   if(!cacheableStatic(r,new URL(url)))throw Error('OFFLINE_ASSET_UNAVAILABLE '+new URL(url).pathname);
+   if(new URL(url).pathname===new URL('index.html',base).pathname&&!(await r.clone().text()).includes('<meta name="taskflow-edition" content="personal">'))throw Error('OFFLINE_ENTRY_INVALID');
    await cache.put(url,r);
   }));
  }
@@ -51,7 +61,7 @@ async function serve(request){
  try{
   const response=await fetch(request,{signal:ctl.signal,cache:'no-cache'});
   if(response.redirected||!response.ok||response.status===206)return response;
-  if(response.type==='basic'&&!requested.searchParams.has('_vercel_sso_nonce')){
+  if(!navigation&&cacheableStatic(response,requested)){
    try{await cache.put(key,response.clone())}catch(_){}
   }
   return response;
