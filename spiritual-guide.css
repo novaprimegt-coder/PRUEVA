@@ -4,137 +4,137 @@
 #tfSpiritualEntry{cursor:pointer}
 #tfSpiritualEntry svg{width:24px;height:24px}
 #tfSpiritualReflection,#tfSpiritualGuide{
- --sg-paper:#fbf9f3;--sg-pine:#163b32;--sg-ink:#222e29;--sg-muted:#56655c;--sg-gold:#986526;--sg-line:#e1ded3;--sg-soft:#eeeae0;--sg-sans:SG-Manrope,system-ui,sans-serif;--sg-serif:SG-Lora,Georgia,serif;
+ --sg-paper:var(--bg-secondary,#11111f);--sg-pine:var(--accent-primary,#4ecdc4);--sg-ink:var(--text-primary,#fff);--sg-muted:var(--text-muted,#b1b7cb);--sg-gold:var(--accent-primary,#4ecdc4);--sg-line:rgba(125,171,205,.26);--sg-soft:#152536;--sg-sans:Inter,Poppins,SG-Manrope,system-ui,sans-serif;--sg-serif:SG-Lora,Georgia,serif;
  position:fixed!important;inset:0!important;margin:auto!important;float:none!important;padding:0!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;
- color:var(--sg-ink)!important;background:var(--sg-paper)!important;font:500 15px/1.6 var(--sg-sans)!important;border:1px solid #d8d9ce!important;border-radius:25px!important;box-shadow:0 25px 80px #020a08af!important;overflow:hidden!important;z-index:2147483000!important;isolation:isolate;color-scheme:light!important;
+ color:var(--sg-ink)!important;background:var(--sg-paper)!important;font:500 15px/1.6 var(--sg-sans)!important;border:1px solid rgba(125,171,205,.26)!important;border-radius:25px!important;box-shadow:0 25px 80px #030817b8!important;overflow:hidden!important;z-index:2147483000!important;isolation:isolate;color-scheme:dark!important;
 }
-#tfSpiritualReflection::backdrop,#tfSpiritualGuide::backdrop{background:#0a1713c4;backdrop-filter:blur(8px)}
+#tfSpiritualReflection::backdrop,#tfSpiritualGuide::backdrop{background:#030817b8;backdrop-filter:blur(8px)}
 #tfSpiritualReflection *,#tfSpiritualGuide *{box-sizing:border-box}
 #tfSpiritualReflection [hidden],#tfSpiritualGuide [hidden]{display:none!important}
-#tfSpiritualReflection button:focus-visible,#tfSpiritualGuide button:focus-visible,#tfSpiritualGuide input:focus-visible,#tfSpiritualGuide select:focus-visible,#tfSpiritualGuide textarea:focus-visible{outline:2px solid #b78538!important;outline-offset:3px!important}
-#tfSpiritualReflection .sg-icon-btn,#tfSpiritualGuide .sg-icon-btn{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex:none;border-radius:50%!important;padding:0!important;border:1px solid #ffffff48!important;background:#ffffff10!important;color:#fdf8e9!important;box-shadow:none!important;cursor:pointer}
+#tfSpiritualReflection button:focus-visible,#tfSpiritualGuide button:focus-visible,#tfSpiritualGuide input:focus-visible,#tfSpiritualGuide select:focus-visible,#tfSpiritualGuide textarea:focus-visible{outline:2px solid var(--accent-primary,#4ecdc4)!important;outline-offset:3px!important}
+#tfSpiritualReflection .sg-icon-btn,#tfSpiritualGuide .sg-icon-btn{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex:none;border-radius:50%!important;padding:0!important;border:1px solid #ffffff48!important;background:#ffffff10!important;color:#f4f8ff!important;box-shadow:none!important;cursor:pointer}
 #tfSpiritualReflection .sg-icon-btn svg,#tfSpiritualGuide .sg-icon-btn svg{width:21px;height:21px}
-#tfSpiritualReflection{width:min(92vw,480px)!important;max-width:min(92vw,480px)!important;height:fit-content!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;scrollbar-width:thin;scrollbar-color:#a59a80 transparent}
+#tfSpiritualReflection{width:min(92vw,480px)!important;max-width:min(92vw,480px)!important;height:fit-content!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;scrollbar-width:thin;scrollbar-color:#52647e transparent}
 #tfSpiritualReflection .sg-reflection-shell{position:relative}
-#tfSpiritualReflection .sg-reflection-hero{position:sticky;top:0;z-index:2;overflow:hidden;padding:19px 23px 20px;background:linear-gradient(110deg,#142f29,#315747);color:#fff8e8;min-height:117px}
+#tfSpiritualReflection .sg-reflection-hero{position:sticky;top:0;z-index:2;overflow:hidden;padding:19px 23px 20px;background:linear-gradient(110deg,#111d33,#213954);color:#f4f8ff;min-height:117px}
 #tfSpiritualReflection .sg-dawn{position:absolute;right:0;bottom:0;width:78%;height:100%;opacity:.88;pointer-events:none}
 #tfSpiritualReflection .sg-reflection-top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px}
-#tfSpiritualReflection .sg-reflection-kicker{display:flex;align-items:center;gap:8px;color:#f1d59b;font-size:10px;font-weight:800;letter-spacing:.15em}
-#tfSpiritualReflection .sg-reflection-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid #e6d9b955;background:#f2d9a518;border-radius:10px;color:#f2d9a5}
+#tfSpiritualReflection .sg-reflection-kicker{display:flex;align-items:center;gap:8px;color:#87f0e9;font-size:10px;font-weight:800;letter-spacing:.15em}
+#tfSpiritualReflection .sg-reflection-mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid #4ecdc455;background:#4ecdc420;border-radius:10px;color:#87f0e9}
 #tfSpiritualReflection .sg-reflection-mark svg{width:19px;height:19px}
-#tfSpiritualReflection .sg-hero-caption{position:relative;z-index:1;font:italic 500 14px/1.1 var(--sg-serif);color:#f0e7ca;margin:12px 0 0}
+#tfSpiritualReflection .sg-hero-caption{position:relative;z-index:1;font:italic 500 14px/1.1 var(--sg-serif);color:#cfdfed;margin:12px 0 0}
 #tfSpiritualReflection .sg-reflection-content{position:relative;padding:23px 26px 25px}
 #tfSpiritualReflection .sg-reflection-title{font:600 clamp(23px,6vw,31px)/1.18 var(--sg-serif)!important;letter-spacing:-.04em!important;margin:0 0 19px!important;text-align:left!important;color:var(--sg-pine)!important}
-#tfSpiritualReflection .sg-feature-verse{margin:0 0 22px!important;padding:0 0 0 14px!important;border:0!important;border-left:2px solid #b48843!important;background:none!important;border-radius:0!important;text-align:left!important}
-#tfSpiritualReflection .sg-feature-verse p{font:500 clamp(17px,4.6vw,21px)/1.48 var(--sg-serif)!important;color:#344c3e!important;margin:0 0 11px!important}
+#tfSpiritualReflection .sg-feature-verse{margin:0 0 22px!important;padding:0 0 0 14px!important;border:0!important;border-left:2px solid var(--accent-primary,#4ecdc4)!important;background:none!important;border-radius:0!important;text-align:left!important}
+#tfSpiritualReflection .sg-feature-verse p{font:500 clamp(17px,4.6vw,21px)/1.48 var(--sg-serif)!important;color:#e2eafa!important;margin:0 0 11px!important}
 #tfSpiritualReflection cite,#tfSpiritualGuide cite{display:block;font:700 11px/1.5 var(--sg-sans)!important;font-style:normal!important;color:var(--sg-gold)!important;letter-spacing:.025em!important}
-#tfSpiritualReflection .sg-short-story{border-top:1px solid #ddd8ca;padding-top:15px}
+#tfSpiritualReflection .sg-short-story{border-top:1px solid rgba(125,171,205,.26);padding-top:15px}
 #tfSpiritualReflection .sg-story-label,#tfSpiritualGuide .sg-eyebrow{font:800 10px/1.4 var(--sg-sans)!important;letter-spacing:.14em!important;color:var(--sg-gold)!important}
 #tfSpiritualReflection .sg-short-story p,#tfSpiritualReflection .sg-reflection-step p{font:500 14px/1.7 var(--sg-sans)!important;color:var(--sg-ink)!important;margin:7px 0 10px!important;text-align:left!important}
 #tfSpiritualReflection .sg-short-story cite{color:var(--sg-muted)!important;font-weight:650!important}
-#tfSpiritualReflection .sg-reflection-step{margin-top:17px;padding:12px 14px 3px;background:#e8ede2;border-radius:12px;border:1px solid #dce3d4}
+#tfSpiritualReflection .sg-reflection-step{margin-top:17px;padding:12px 14px 3px;background:#152536;border-radius:12px;border:1px solid rgba(125,171,205,.26)}
 #tfSpiritualReflection .sg-reflection-step p{font-weight:650!important}
 #tfSpiritualReflection .sg-reflection-loading{color:var(--sg-muted);margin:0}
 #tfSpiritualGuide{width:min(96vw,700px)!important;max-width:min(96vw,700px)!important;height:min(820px,calc(100dvh - 22px))!important;max-height:calc(100dvh - 18px)!important;background:var(--sg-paper)!important}
 #tfSpiritualGuide .sg-guide-shell{display:flex;flex-direction:column;height:100%;min-height:0}
-#tfSpiritualGuide .sg-chat-header{position:static!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 auto;gap:10px;padding:18px 22px!important;border:0!important;background:linear-gradient(112deg,#15352d,#224e3f)!important;color:#fffaf0!important}
+#tfSpiritualGuide .sg-chat-header{position:static!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 auto;gap:10px;padding:18px 22px!important;border:0!important;background:linear-gradient(112deg,#111d33,#213954)!important;color:#f4f8ff!important}
 #tfSpiritualGuide .sg-brand{display:flex;align-items:center;gap:12px;min-width:0}
-#tfSpiritualGuide .sg-brand-mark{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:14px;border:1px solid #e1c99566;background:#eace9a20;color:#f1d9a2}
+#tfSpiritualGuide .sg-brand-mark{display:grid;place-items:center;flex:none;width:43px;height:43px;border-radius:14px;border:1px solid #4ecdc455;background:#4ecdc420;color:#87f0e9}
 #tfSpiritualGuide .sg-brand-mark svg{width:24px;height:24px}
-#tfSpiritualGuide .sg-brand h2{font:600 23px/1.2 var(--sg-serif)!important;color:#fff9ea!important;letter-spacing:-.035em!important;margin:3px 0 0!important;white-space:nowrap}
-#tfSpiritualGuide .sg-brand p{font:800 8px/1.4 var(--sg-sans)!important;letter-spacing:.11em!important;color:#e6d5a9!important;margin:0!important;white-space:nowrap}
-#tfSpiritualGuide .sg-tools{display:flex!important;flex:none;align-items:center;justify-content:space-around;gap:5px;padding:6px 12px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--sg-line)!important;background:#f1eee4!important;width:auto!important}
-#tfSpiritualGuide .sg-tools button{display:flex!important;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0!important;min-height:43px!important;padding:9px 7px!important;margin:0!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#5d6d62!important;cursor:pointer;font:750 12px/1.2 var(--sg-sans)!important;box-shadow:none!important;white-space:nowrap}
+#tfSpiritualGuide .sg-brand h2{font:600 23px/1.2 var(--sg-serif)!important;color:#f4f8ff!important;letter-spacing:-.035em!important;margin:3px 0 0!important;white-space:nowrap}
+#tfSpiritualGuide .sg-brand p{font:800 8px/1.4 var(--sg-sans)!important;letter-spacing:.11em!important;color:#87f0e9!important;margin:0!important;white-space:nowrap}
+#tfSpiritualGuide .sg-tools{display:flex!important;flex:none;align-items:center;justify-content:space-around;gap:5px;padding:6px 12px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--sg-line)!important;background:#152536!important;width:auto!important}
+#tfSpiritualGuide .sg-tools button{display:flex!important;align-items:center;justify-content:center;gap:7px;flex:1;min-width:0!important;min-height:43px!important;padding:9px 7px!important;margin:0!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#a6b6ce!important;cursor:pointer;font:750 12px/1.2 var(--sg-sans)!important;box-shadow:none!important;white-space:nowrap}
 #tfSpiritualGuide .sg-tools button svg{width:19px;height:19px;flex:none}
-#tfSpiritualGuide .sg-tools button[data-active="true"]{background:#fffdf6!important;color:var(--sg-pine)!important;box-shadow:0 1px 4px #1a261914!important;border:1px solid #e2e0d5!important}
-#tfSpiritualGuide .sg-chat-pane{display:flex;flex:1;min-height:0;flex-direction:column;background:radial-gradient(ellipse at 100% 0,#e7eddc65,transparent 52%),var(--sg-paper)}
-#tfSpiritualGuide .sg-chat-intro{flex:none;display:flex;align-items:center;gap:10px;padding:13px 18px;margin:12px 16px 6px;border:1px solid #dddccc;border-radius:14px;background:#f0eee4}
-#tfSpiritualGuide .sg-mini-seal{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:11px;background:#e1e9db;color:#38614b;border:1px solid #c9d6c1}
+#tfSpiritualGuide .sg-tools button[data-active="true"]{background:var(--bg-tertiary,#1a1a2e)!important;color:var(--sg-pine)!important;box-shadow:0 1px 4px #03081766!important;border:1px solid rgba(125,171,205,.26)!important}
+#tfSpiritualGuide .sg-chat-pane{display:flex;flex:1;min-height:0;flex-direction:column;background:radial-gradient(ellipse at 100% 0,#214c6465,transparent 52%),var(--sg-paper)}
+#tfSpiritualGuide .sg-chat-intro{flex:none;display:flex;align-items:center;gap:10px;padding:13px 18px;margin:12px 16px 6px;border:1px solid rgba(125,171,205,.26);border-radius:14px;background:#152536}
+#tfSpiritualGuide .sg-mini-seal{display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:11px;background:#152536;color:var(--accent-primary,#4ecdc4);border:1px solid rgba(125,171,205,.26)}
 #tfSpiritualGuide .sg-mini-seal svg{width:20px;height:20px}
-#tfSpiritualGuide .sg-chat-intro strong{font:750 13px/1.35 var(--sg-sans)!important;color:#1d4133!important}
-#tfSpiritualGuide .sg-chat-intro p{font:500 11px/1.35 var(--sg-sans)!important;color:#627266!important;margin:3px 0 0!important}
-#tfSpiritualGuide .sg-private-dot{margin-left:auto;flex:none;color:#46614e;background:#e0e9d9;border-radius:7px;padding:4px 6px;font:800 8px/1.2 var(--sg-sans)!important;letter-spacing:.06em}
-#tfSpiritualGuide .sg-log{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:19px;padding:13px 19px 25px;scrollbar-width:thin;scrollbar-color:#a4ad97 transparent}
+#tfSpiritualGuide .sg-chat-intro strong{font:750 13px/1.35 var(--sg-sans)!important;color:#e2eafa!important}
+#tfSpiritualGuide .sg-chat-intro p{font:500 11px/1.35 var(--sg-sans)!important;color:#a6b6ce!important;margin:3px 0 0!important}
+#tfSpiritualGuide .sg-private-dot{margin-left:auto;flex:none;color:var(--accent-primary,#4ecdc4);background:#152536;border-radius:7px;padding:4px 6px;font:800 8px/1.2 var(--sg-sans)!important;letter-spacing:.06em}
+#tfSpiritualGuide .sg-log{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:19px;padding:13px 19px 25px;scrollbar-width:thin;scrollbar-color:#52647e transparent}
 #tfSpiritualGuide .sg-row{display:flex;align-items:flex-start;flex:none;max-width:100%;min-width:0}
 #tfSpiritualGuide .sg-row-user{justify-content:flex-end}
 #tfSpiritualGuide .sg-message-content{min-width:0;max-width:100%;width:100%}
 #tfSpiritualGuide .sg-row-user .sg-message-content{width:auto;max-width:87%}
-#tfSpiritualGuide .sg-message-name{display:flex;align-items:center;gap:7px;color:#587064;font:750 11px/1.3 var(--sg-sans)!important;margin:0 0 6px 1px}
-#tfSpiritualGuide .sg-message-avatar{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#dce7d8;border:1px solid #cad9c7;color:#35614b}
+#tfSpiritualGuide .sg-message-name{display:flex;align-items:center;gap:7px;color:#a6b6ce;font:750 11px/1.3 var(--sg-sans)!important;margin:0 0 6px 1px}
+#tfSpiritualGuide .sg-message-avatar{display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;background:#152536;border:1px solid rgba(125,171,205,.26);color:var(--accent-primary,#4ecdc4)}
 #tfSpiritualGuide .sg-message-avatar svg{width:15px;height:15px}
-#tfSpiritualGuide .sg-msg{padding:15px 15px 14px;border:1px solid #e3dfd2;border-radius:5px 18px 18px 18px;background:#fffdf7;box-shadow:0 4px 12px #29371e06;color:var(--sg-ink);overflow-wrap:anywhere;font:550 14px/1.68 var(--sg-sans)!important;text-align:left}
+#tfSpiritualGuide .sg-msg{padding:15px 15px 14px;border:1px solid rgba(125,171,205,.26);border-radius:5px 18px 18px 18px;background:var(--bg-tertiary,#1a1a2e);box-shadow:0 4px 12px #03081766;color:var(--sg-ink);overflow-wrap:anywhere;font:550 14px/1.68 var(--sg-sans)!important;text-align:left}
 #tfSpiritualGuide .sg-message-text{white-space:pre-wrap}
-#tfSpiritualGuide .sg-msg.sg-user{background:#234c3d;border-color:#234c3d;border-radius:18px 5px 18px 18px;color:#fffaf0;font-weight:650!important;padding:11px 15px}
-#tfSpiritualGuide blockquote{margin:15px 0!important;padding:13px 13px 12px!important;border:0!important;border-left:2px solid #b78840!important;border-radius:0 9px 9px 0!important;background:#f4f0e5!important;white-space:pre-wrap!important;color:#2d4233!important;font:500 15px/1.6 var(--sg-serif)!important;text-align:left!important}
+#tfSpiritualGuide .sg-msg.sg-user{background:#17616b;border-color:#17616b;border-radius:18px 5px 18px 18px;color:#f4f8ff;font-weight:650!important;padding:11px 15px}
+#tfSpiritualGuide blockquote{margin:15px 0!important;padding:13px 13px 12px!important;border:0!important;border-left:2px solid var(--accent-primary,#4ecdc4)!important;border-radius:0 9px 9px 0!important;background:#152536!important;white-space:pre-wrap!important;color:#e2eafa!important;font:500 15px/1.6 var(--sg-serif)!important;text-align:left!important}
 #tfSpiritualGuide blockquote strong{display:block;color:var(--sg-gold)!important;font:800 10px/1.5 var(--sg-sans)!important;letter-spacing:.08em;margin:0 0 5px!important}
-#tfSpiritualGuide .sg-response-story{border-top:1px solid #ddd8ca;padding:13px 0 1px;margin-top:13px}
+#tfSpiritualGuide .sg-response-story{border-top:1px solid rgba(125,171,205,.26);padding:13px 0 1px;margin-top:13px}
 #tfSpiritualGuide .sg-response-story h3{font:600 19px/1.3 var(--sg-serif)!important;color:var(--sg-pine)!important;letter-spacing:-.035em!important;margin:6px 0 8px!important}
 #tfSpiritualGuide .sg-response-story p,#tfSpiritualGuide .sg-response-action p{margin:0 0 10px!important;color:var(--sg-ink)!important;font:500 14px/1.7 var(--sg-sans)!important}
-#tfSpiritualGuide .sg-response-story cite{color:#627266!important}
-#tfSpiritualGuide .sg-response-action{margin:15px 0 9px;padding:12px 12px 3px;background:#e8eee3;border:1px solid #d8e2d3;border-radius:11px}
+#tfSpiritualGuide .sg-response-story cite{color:#a6b6ce!important}
+#tfSpiritualGuide .sg-response-action{margin:15px 0 9px;padding:12px 12px 3px;background:#152536;border:1px solid rgba(125,171,205,.26);border-radius:11px}
 #tfSpiritualGuide .sg-response-action p{font-weight:650!important;margin-top:5px!important}
-#tfSpiritualGuide .sg-response-question{font:650 14px/1.55 var(--sg-sans)!important;color:#244b3b!important;margin:13px 0 0!important}
-#tfSpiritualGuide .sg-form{flex:none;margin:0!important;padding:12px 17px max(11px,env(safe-area-inset-bottom))!important;background:#f3f1e8!important;border-top:1px solid var(--sg-line)}
-#tfSpiritualGuide .sg-composer{display:flex;align-items:flex-end;gap:8px;padding:7px 8px 7px 13px;background:#fffdf7;border:1px solid #bfc8b7;border-radius:17px;box-shadow:0 2px 8px #192b1910}
-#tfSpiritualGuide .sg-composer:focus-within{border-color:#63866b;box-shadow:0 0 0 2px #b7cbb334}
-#tfSpiritualGuide #sgInput{resize:none!important;min-height:42px!important;max-height:120px!important;width:100%!important;min-width:0!important;flex:1!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;padding:8px 0!important;margin:0!important;color:#1e3528!important;font:500 16px/1.4 var(--sg-sans)!important;border-radius:0!important}
-#tfSpiritualGuide #sgInput::placeholder{color:#758479}
-#tfSpiritualGuide .sg-send{display:grid!important;place-items:center!important;flex:none;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border:0!important;border-radius:13px!important;background:#214b3b!important;color:#fff8e9!important;padding:0!important;cursor:pointer}
+#tfSpiritualGuide .sg-response-question{font:650 14px/1.55 var(--sg-sans)!important;color:#e2eafa!important;margin:13px 0 0!important}
+#tfSpiritualGuide .sg-form{flex:none;margin:0!important;padding:12px 17px max(11px,env(safe-area-inset-bottom))!important;background:#152536!important;border-top:1px solid var(--sg-line)}
+#tfSpiritualGuide .sg-composer{display:flex;align-items:flex-end;gap:8px;padding:7px 8px 7px 13px;background:var(--bg-tertiary,#1a1a2e);border:1px solid rgba(125,171,205,.26);border-radius:17px;box-shadow:0 2px 8px #03081766}
+#tfSpiritualGuide .sg-composer:focus-within{border-color:#4ecdc4;box-shadow:0 0 0 2px #4ecdc430}
+#tfSpiritualGuide #sgInput{resize:none!important;min-height:42px!important;max-height:120px!important;width:100%!important;min-width:0!important;flex:1!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;padding:8px 0!important;margin:0!important;color:#e2eafa!important;font:500 16px/1.4 var(--sg-sans)!important;border-radius:0!important}
+#tfSpiritualGuide #sgInput::placeholder{color:#a6b6ce}
+#tfSpiritualGuide .sg-send{display:grid!important;place-items:center!important;flex:none;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;border:0!important;border-radius:13px!important;background:#17616b!important;color:#f4f8ff!important;padding:0!important;cursor:pointer}
 #tfSpiritualGuide .sg-send svg{width:23px;height:23px}
 #tfSpiritualGuide .sg-send:disabled{opacity:.45;cursor:wait}
-#tfSpiritualGuide .sg-composer-note{font:600 10px/1.4 var(--sg-sans)!important;color:#68766b!important;text-align:center!important;margin:8px 0 0!important}
-#tfSpiritualGuide .sg-subpage{flex:1;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a4ad97 transparent}
+#tfSpiritualGuide .sg-composer-note{font:600 10px/1.4 var(--sg-sans)!important;color:#a6b6ce!important;text-align:center!important;margin:8px 0 0!important}
+#tfSpiritualGuide .sg-subpage{flex:1;min-height:0;overflow:auto;padding:20px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#52647e transparent}
 #tfSpiritualGuide .sg-bible-page{background:var(--sg-paper)}
-#tfSpiritualGuide .sg-reader-banner{position:relative;overflow:hidden;isolation:isolate;border-radius:17px;padding:16px 20px 17px;background:linear-gradient(120deg,#234a3a,#58786a);color:#fff9e9;min-height:103px}
+#tfSpiritualGuide .sg-reader-banner{position:relative;overflow:hidden;isolation:isolate;border-radius:17px;padding:16px 20px 17px;background:linear-gradient(120deg,#111d33,#213954);color:#f4f8ff;min-height:103px}
 #tfSpiritualGuide .sg-reader-banner .sg-dawn{position:absolute;right:0;bottom:0;width:66%;height:100%;z-index:-1;opacity:.75}
-#tfSpiritualGuide .sg-reader-banner .sg-eyebrow{color:#f5d9a4!important}
-#tfSpiritualGuide .sg-reader-banner h3{font:600 27px/1.14 var(--sg-serif)!important;color:#fff9e9!important;letter-spacing:-.04em;margin:6px 0 3px!important}
-#tfSpiritualGuide .sg-reader-banner p{font:650 11px/1.3 var(--sg-sans)!important;color:#f0e6ca!important;margin:0!important}
+#tfSpiritualGuide .sg-reader-banner .sg-eyebrow{color:#87f0e9!important}
+#tfSpiritualGuide .sg-reader-banner h3{font:600 27px/1.14 var(--sg-serif)!important;color:#f4f8ff!important;letter-spacing:-.04em;margin:6px 0 3px!important}
+#tfSpiritualGuide .sg-reader-banner p{font:650 11px/1.3 var(--sg-sans)!important;color:#cfdfed!important;margin:0!important}
 #tfSpiritualGuide .sg-reader-controls{padding:13px 0 17px;border-bottom:1px solid var(--sg-line)}
 #tfSpiritualGuide .sg-reader-nav{display:grid;grid-template-columns:2fr 1fr;gap:10px}
-#tfSpiritualGuide .sg-subpage label{font:750 12px/1.4 var(--sg-sans)!important;color:#40584a!important;display:block!important;margin:6px 0!important}
-#tfSpiritualGuide .sg-subpage input:not([type=checkbox]),#tfSpiritualGuide .sg-subpage select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:11px 12px!important;background:#fffdf7!important;border:1px solid #cdd2c4!important;border-radius:11px!important;color:#233b2c!important;font:650 15px/1.45 var(--sg-sans)!important;margin-top:5px!important;box-shadow:none!important}
-#tfSpiritualGuide .sg-subpage input::placeholder{color:#7e8a7f!important}
+#tfSpiritualGuide .sg-subpage label{font:750 12px/1.4 var(--sg-sans)!important;color:#e2eafa!important;display:block!important;margin:6px 0!important}
+#tfSpiritualGuide .sg-subpage input:not([type=checkbox]),#tfSpiritualGuide .sg-subpage select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:11px 12px!important;background:var(--bg-tertiary,#1a1a2e)!important;border:1px solid rgba(125,171,205,.26)!important;border-radius:11px!important;color:#e2eafa!important;font:650 15px/1.45 var(--sg-sans)!important;margin-top:5px!important;box-shadow:none!important}
+#tfSpiritualGuide .sg-subpage input::placeholder{color:#a6b6ce!important}
 #tfSpiritualGuide #sgSearchForm{margin-top:11px}
 #tfSpiritualGuide .sg-search-field{display:flex;align-items:center;gap:8px}
 #tfSpiritualGuide .sg-search-field input{flex:1;margin:0!important}
-#tfSpiritualGuide .sg-search-field button{display:grid!important;place-items:center!important;width:45px!important;height:45px!important;flex:none;background:#244d3e!important;color:#fdf8ea!important;border:0!important;border-radius:11px!important;padding:0!important;cursor:pointer}
+#tfSpiritualGuide .sg-search-field button{display:grid!important;place-items:center!important;width:45px!important;height:45px!important;flex:none;background:#17616b!important;color:#f4f8ff!important;border:0!important;border-radius:11px!important;padding:0!important;cursor:pointer}
 #tfSpiritualGuide .sg-search-field button svg{width:22px;height:22px}
 #tfSpiritualGuide #sgReader{padding:19px 1px 0}
-#tfSpiritualGuide .sg-chapter-heading{text-align:center;padding:5px 0 16px;margin-bottom:15px;border-bottom:1px solid #d9d6c8}
-#tfSpiritualGuide .sg-chapter-heading h3{font:600 31px/1.14 var(--sg-serif)!important;color:#214734!important;letter-spacing:-.045em;margin:6px 0 7px!important}
-#tfSpiritualGuide .sg-chapter-number{font:800 10px/1.3 var(--sg-sans)!important;color:#7b6540!important;letter-spacing:.15em}
+#tfSpiritualGuide .sg-chapter-heading{text-align:center;padding:5px 0 16px;margin-bottom:15px;border-bottom:1px solid rgba(125,171,205,.26)}
+#tfSpiritualGuide .sg-chapter-heading h3{font:600 31px/1.14 var(--sg-serif)!important;color:#e2eafa!important;letter-spacing:-.045em;margin:6px 0 7px!important}
+#tfSpiritualGuide .sg-chapter-number{font:800 10px/1.3 var(--sg-sans)!important;color:var(--accent-primary,#4ecdc4)!important;letter-spacing:.15em}
 #tfSpiritualGuide .sg-reading-page{position:relative}
-#tfSpiritualGuide .sg-verse{display:block!important;font:400 17px/1.8 var(--sg-serif)!important;letter-spacing:-.012em;color:#283c30!important;margin:0 0 12px!important;padding:0!important;border:0!important;text-align:left!important}
-#tfSpiritualGuide .sg-verse b{display:inline!important;font:750 10px/1 var(--sg-sans)!important;color:#9a702e!important;vertical-align:super;margin-right:6px}
-#tfSpiritualGuide .sg-source-note{font:650 11px/1.4 var(--sg-sans)!important;color:#68766b!important;margin:16px 0 0!important;text-align:center}
+#tfSpiritualGuide .sg-verse{display:block!important;font:400 17px/1.8 var(--sg-serif)!important;letter-spacing:-.012em;color:#e2eafa!important;margin:0 0 12px!important;padding:0!important;border:0!important;text-align:left!important}
+#tfSpiritualGuide .sg-verse b{display:inline!important;font:750 10px/1 var(--sg-sans)!important;color:var(--accent-primary,#4ecdc4)!important;vertical-align:super;margin-right:6px}
+#tfSpiritualGuide .sg-source-note{font:650 11px/1.4 var(--sg-sans)!important;color:#a6b6ce!important;margin:16px 0 0!important;text-align:center}
 #tfSpiritualGuide .sg-settings-intro{padding:3px 1px 17px}
 #tfSpiritualGuide .sg-settings-intro h3{font:600 26px/1.2 var(--sg-serif)!important;letter-spacing:-.035em;color:var(--sg-pine)!important;margin:5px 0 6px!important}
-#tfSpiritualGuide .sg-settings-intro p{font:550 13px/1.5 var(--sg-sans)!important;color:#5e6c62!important;margin:0!important}
-#tfSpiritualGuide .sg-privacy-card{display:flex;align-items:flex-start;gap:11px;padding:14px;background:#e9eee4;border:1px solid #d5dfcf;border-radius:15px;margin-bottom:23px}
-#tfSpiritualGuide .sg-privacy-card b{font:800 13px/1.4 var(--sg-sans)!important;color:#345b45}
-#tfSpiritualGuide .sg-privacy-card p{font:500 12px/1.6 var(--sg-sans)!important;color:#4e6354!important;margin:4px 0 0!important}
-#tfSpiritualGuide .sg-group-title{display:block;font:800 10px/1.4 var(--sg-sans)!important;letter-spacing:.13em;color:#667b6a;margin:0 0 7px}
-#tfSpiritualGuide .sg-settings-group{border:1px solid #deded2;border-radius:16px;background:#fffdf7;overflow:hidden;margin-bottom:22px}
-#tfSpiritualGuide .sg-subpage label.sg-toggle-row,#tfSpiritualGuide .sg-settings-action{position:relative;display:flex!important;align-items:center!important;gap:13px;padding:15px 14px!important;margin:0!important;background:transparent!important;border:0!important;border-bottom:1px solid #e8e5da!important;border-radius:0!important;width:100%!important;text-align:left!important;color:#294a37!important;min-height:69px!important;box-shadow:none!important}
+#tfSpiritualGuide .sg-settings-intro p{font:550 13px/1.5 var(--sg-sans)!important;color:#a6b6ce!important;margin:0!important}
+#tfSpiritualGuide .sg-privacy-card{display:flex;align-items:flex-start;gap:11px;padding:14px;background:#152536;border:1px solid rgba(125,171,205,.26);border-radius:15px;margin-bottom:23px}
+#tfSpiritualGuide .sg-privacy-card b{font:800 13px/1.4 var(--sg-sans)!important;color:#e2eafa}
+#tfSpiritualGuide .sg-privacy-card p{font:500 12px/1.6 var(--sg-sans)!important;color:#e2eafa!important;margin:4px 0 0!important}
+#tfSpiritualGuide .sg-group-title{display:block;font:800 10px/1.4 var(--sg-sans)!important;letter-spacing:.13em;color:#a6b6ce;margin:0 0 7px}
+#tfSpiritualGuide .sg-settings-group{border:1px solid rgba(125,171,205,.26);border-radius:16px;background:var(--bg-tertiary,#1a1a2e);overflow:hidden;margin-bottom:22px}
+#tfSpiritualGuide .sg-subpage label.sg-toggle-row,#tfSpiritualGuide .sg-settings-action{position:relative;display:flex!important;align-items:center!important;gap:13px;padding:15px 14px!important;margin:0!important;background:transparent!important;border:0!important;border-bottom:1px solid rgba(125,171,205,.26)!important;border-radius:0!important;width:100%!important;text-align:left!important;color:#e2eafa!important;min-height:69px!important;box-shadow:none!important}
 #tfSpiritualGuide .sg-settings-group>:last-child{border-bottom:0!important}
 #tfSpiritualGuide .sg-toggle-row>span{flex:1;min-width:0}
-#tfSpiritualGuide .sg-toggle-row b,#tfSpiritualGuide .sg-settings-action b{display:block;font:800 14px/1.4 var(--sg-sans)!important;color:#294a37!important}
-#tfSpiritualGuide .sg-toggle-row small,#tfSpiritualGuide .sg-settings-action small{display:block;font:550 11px/1.5 var(--sg-sans)!important;color:#69766b!important;margin-top:3px}
+#tfSpiritualGuide .sg-toggle-row b,#tfSpiritualGuide .sg-settings-action b{display:block;font:800 14px/1.4 var(--sg-sans)!important;color:#e2eafa!important}
+#tfSpiritualGuide .sg-toggle-row small,#tfSpiritualGuide .sg-settings-action small{display:block;font:550 11px/1.5 var(--sg-sans)!important;color:#a6b6ce!important;margin-top:3px}
 #tfSpiritualGuide .sg-toggle-row input{position:absolute!important;right:14px!important;margin:0!important;opacity:0!important;width:44px!important;height:30px!important;z-index:2!important;cursor:pointer}
-#tfSpiritualGuide .sg-switch{display:block!important;width:44px!important;min-width:44px!important;height:25px!important;min-height:25px!important;flex:none;border-radius:30px;border:1px solid #c3c9ba;background:#d8dcd0;position:relative;transition:background .15s}
+#tfSpiritualGuide .sg-switch{display:block!important;width:44px!important;min-width:44px!important;height:25px!important;min-height:25px!important;flex:none;border-radius:30px;border:1px solid rgba(125,171,205,.26);background:#324359;position:relative;transition:background .15s}
 #tfSpiritualGuide .sg-switch:after{position:absolute;content:"";width:19px;height:19px;left:2px;top:2px;background:white;border-radius:50%;box-shadow:0 1px 4px #0002;transition:transform .15s}
-#tfSpiritualGuide .sg-toggle-row input:checked+.sg-switch{background:#3d7053;border-color:#3d7053}
+#tfSpiritualGuide .sg-toggle-row input:checked+.sg-switch{background:#17616b;border-color:#17616b}
 #tfSpiritualGuide .sg-toggle-row input:checked+.sg-switch:after{transform:translateX(19px)}
-#tfSpiritualGuide .sg-toggle-row input:focus-visible+.sg-switch{outline:2px solid #b78538;outline-offset:3px}
+#tfSpiritualGuide .sg-toggle-row input:focus-visible+.sg-switch{outline:2px solid var(--accent-primary,#4ecdc4);outline-offset:3px}
 #tfSpiritualGuide .sg-settings-action{cursor:pointer}
-#tfSpiritualGuide .sg-settings-action>span{display:grid;place-items:center;flex:none;width:35px;height:35px;background:#e5ece1;border-radius:11px;color:#42684f}
+#tfSpiritualGuide .sg-settings-action>span{display:grid;place-items:center;flex:none;width:35px;height:35px;background:#152536;border-radius:11px;color:var(--accent-primary,#4ecdc4)}
 #tfSpiritualGuide .sg-settings-action svg{width:19px;height:19px}
 #tfSpiritualGuide .sg-settings-action>div{flex:1;min-width:0}
-#tfSpiritualGuide .sg-settings-action i{font:600 25px/1 var(--sg-sans);font-style:normal;color:#a1ad9c}
-#tfSpiritualGuide .sg-settings-action.sg-danger b{color:#984f35!important}
-#tfSpiritualGuide .sg-settings-action.sg-danger>span{background:#f4e6d9;color:#9c573b}
-#tfSpiritualGuide .sg-muted{font:650 12px/1.5 var(--sg-sans)!important;color:#526b54!important;margin:8px 0 0!important}
+#tfSpiritualGuide .sg-settings-action i{font:600 25px/1 var(--sg-sans);font-style:normal;color:#a6b6ce}
+#tfSpiritualGuide .sg-settings-action.sg-danger b{color:#ff9099!important}
+#tfSpiritualGuide .sg-settings-action.sg-danger>span{background:#422b3c;color:#ff9099}
+#tfSpiritualGuide .sg-muted{font:650 12px/1.5 var(--sg-sans)!important;color:#e2eafa!important;margin:8px 0 0!important}
 @media(max-width:480px){
  #tfSpiritualReflection{border-radius:22px!important}
  #tfSpiritualReflection .sg-reflection-hero{padding:15px 19px 17px;min-height:102px}
@@ -160,75 +160,75 @@
 @media(prefers-reduced-motion:no-preference){#tfSpiritualReflection[open],#tfSpiritualGuide[open]{animation:sg-entry .23s cubic-bezier(.2,.8,.2,1) both}@keyframes sg-entry{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}}
 
 /* 1.2.1 — reading and conversation clarity only; preserve the approved theme. */
-#tfSpiritualGuide .sg-msg{padding:15px 16px!important;font:500 16px/1.65 var(--sg-sans)!important;color:#172b22!important;letter-spacing:.005em}
-#tfSpiritualGuide .sg-msg.sg-user{font:650 15px/1.5 var(--sg-sans)!important;color:#fffdf4!important;padding:11px 15px!important}
+#tfSpiritualGuide .sg-msg{padding:15px 16px!important;font:500 16px/1.65 var(--sg-sans)!important;color:#e2eafa!important;letter-spacing:.005em}
+#tfSpiritualGuide .sg-msg.sg-user{font:650 15px/1.5 var(--sg-sans)!important;color:#f4f8ff!important;padding:11px 15px!important}
 #tfSpiritualGuide .sg-message-text p{font:inherit!important;color:inherit!important;line-height:inherit!important;margin:0 0 11px!important;text-align:left!important}
 #tfSpiritualGuide .sg-message-text p:last-child{margin-bottom:0!important}
-#tfSpiritualGuide .sg-message-name{font-size:12px!important;color:#48634f!important}
-#tfSpiritualGuide .sg-chat-intro p,#tfSpiritualGuide .sg-composer-note{color:#4c6152!important}
-#tfSpiritualGuide .sg-msg blockquote{font:500 17px/1.65 var(--sg-serif)!important;padding:13px 13px 12px!important;margin:14px 0 12px!important;color:#233b2c!important}
-#tfSpiritualGuide .sg-msg blockquote strong{font:800 12px/1.4 var(--sg-sans)!important;letter-spacing:.025em!important;color:#80551e!important}
+#tfSpiritualGuide .sg-message-name{font-size:12px!important;color:#e2eafa!important}
+#tfSpiritualGuide .sg-chat-intro p,#tfSpiritualGuide .sg-composer-note{color:#e2eafa!important}
+#tfSpiritualGuide .sg-msg blockquote{font:500 17px/1.65 var(--sg-serif)!important;padding:13px 13px 12px!important;margin:14px 0 12px!important;color:#e2eafa!important}
+#tfSpiritualGuide .sg-msg blockquote strong{font:800 12px/1.4 var(--sg-sans)!important;letter-spacing:.025em!important;color:var(--accent-primary,#4ecdc4)!important}
 #tfSpiritualGuide .sg-msg blockquote:last-child{margin-bottom:0!important}
-#tfSpiritualGuide .sg-response-story{margin:14px 0 0!important;padding:0!important;background:#f3f0e6;border:1px solid #ded9ca!important;border-radius:12px;overflow:hidden}
-#tfSpiritualGuide .sg-story-summary{display:flex!important;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none!important;padding:13px 13px!important;background:#f3f0e6;color:#183d2c}
+#tfSpiritualGuide .sg-response-story{margin:14px 0 0!important;padding:0!important;background:#152536;border:1px solid rgba(125,171,205,.26)!important;border-radius:12px;overflow:hidden}
+#tfSpiritualGuide .sg-story-summary{display:flex!important;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none!important;padding:13px 13px!important;background:#152536;color:#e2eafa}
 #tfSpiritualGuide .sg-story-summary::-webkit-details-marker{display:none}
 #tfSpiritualGuide .sg-story-summary::marker{content:""}
 #tfSpiritualGuide .sg-story-summary-text{display:flex;flex-direction:column;gap:4px;min-width:0}
-#tfSpiritualGuide .sg-story-title{font:650 15px/1.4 var(--sg-serif)!important;color:#183d2c!important}
-#tfSpiritualGuide .sg-story-plus{color:#385e45;font:700 21px/1 var(--sg-sans);flex:none}
+#tfSpiritualGuide .sg-story-title{font:650 15px/1.4 var(--sg-serif)!important;color:#e2eafa!important}
+#tfSpiritualGuide .sg-story-plus{color:#e2eafa;font:700 21px/1 var(--sg-sans);flex:none}
 #tfSpiritualGuide .sg-response-story[open] .sg-story-plus{transform:rotate(45deg)}
-#tfSpiritualGuide .sg-story-body{padding:0 13px 13px!important;border-top:1px solid #e2ded1}
-#tfSpiritualGuide .sg-story-body p{font:500 15px/1.7 var(--sg-sans)!important;color:#20352a!important;margin:11px 0 8px!important}
-#tfSpiritualGuide .sg-story-body cite{font-size:12px!important;color:#4d6250!important}
-#tfSpiritualGuide .sg-response-action{margin:14px 0 0!important;padding:12px 13px 10px!important;background:#e7eee2!important}
-#tfSpiritualGuide .sg-response-action p{font:600 15px/1.6 var(--sg-sans)!important;color:#244331!important;margin:4px 0 0!important}
-#tfSpiritualGuide .sg-response-question{font:650 16px/1.6 var(--sg-sans)!important;color:#234b36!important;margin:13px 0 0!important}
-#tfSpiritualGuide .sg-extra-passage{margin:12px 0;border:1px solid #ded9ca;border-radius:11px;padding:9px;background:#f6f2e8}
-#tfSpiritualGuide .sg-extra-passage summary{cursor:pointer;font:750 14px/1.45 var(--sg-sans)!important;color:#284d39}
+#tfSpiritualGuide .sg-story-body{padding:0 13px 13px!important;border-top:1px solid rgba(125,171,205,.26)}
+#tfSpiritualGuide .sg-story-body p{font:500 15px/1.7 var(--sg-sans)!important;color:#e2eafa!important;margin:11px 0 8px!important}
+#tfSpiritualGuide .sg-story-body cite{font-size:12px!important;color:#e2eafa!important}
+#tfSpiritualGuide .sg-response-action{margin:14px 0 0!important;padding:12px 13px 10px!important;background:#152536!important}
+#tfSpiritualGuide .sg-response-action p{font:600 15px/1.6 var(--sg-sans)!important;color:#e2eafa!important;margin:4px 0 0!important}
+#tfSpiritualGuide .sg-response-question{font:650 16px/1.6 var(--sg-sans)!important;color:var(--accent-primary,#4ecdc4)!important;margin:13px 0 0!important}
+#tfSpiritualGuide .sg-extra-passage{margin:12px 0;border:1px solid rgba(125,171,205,.26);border-radius:11px;padding:9px;background:#152536}
+#tfSpiritualGuide .sg-extra-passage summary{cursor:pointer;font:750 14px/1.45 var(--sg-sans)!important;color:#e2eafa}
 #tfSpiritualGuide .sg-log{gap:17px;padding-left:14px;padding-right:14px}
 #tfSpiritualGuide .sg-composer-note{font-size:11px!important}
 @media(max-width:480px){#tfSpiritualGuide .sg-log{padding-left:10px!important;padding-right:10px!important}#tfSpiritualGuide .sg-msg{padding:13px 14px!important}#tfSpiritualGuide .sg-msg blockquote{font-size:16.5px!important}}
 
 /* 1.2.2 — Bible navigation: dedicated book and chapter pickers, not native selects. */
 #tfSpiritualGuide .sg-reader-choice{min-width:0}
-#tfSpiritualGuide .sg-reader-choice>span{display:block;font:750 12px/1.4 var(--sg-sans)!important;color:#40584a!important;margin:6px 0}
-#tfSpiritualGuide .sg-reader-trigger{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%!important;min-width:0!important;min-height:48px!important;padding:10px 12px!important;margin:0!important;background:#fffdf7!important;border:1px solid #cdd2c4!important;border-radius:12px!important;box-shadow:0 2px 6px #263a2810!important;color:#233b2c!important;font:750 15px/1.4 var(--sg-sans)!important;text-align:left!important;cursor:pointer}
+#tfSpiritualGuide .sg-reader-choice>span{display:block;font:750 12px/1.4 var(--sg-sans)!important;color:#e2eafa!important;margin:6px 0}
+#tfSpiritualGuide .sg-reader-trigger{display:flex!important;align-items:center;justify-content:space-between;gap:8px;width:100%!important;min-width:0!important;min-height:48px!important;padding:10px 12px!important;margin:0!important;background:var(--bg-tertiary,#1a1a2e)!important;border:1px solid rgba(125,171,205,.26)!important;border-radius:12px!important;box-shadow:0 2px 6px #03081766!important;color:#e2eafa!important;font:750 15px/1.4 var(--sg-sans)!important;text-align:left!important;cursor:pointer}
 #tfSpiritualGuide .sg-reader-trigger>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tfSpiritualGuide .sg-reader-trigger svg{width:19px;height:19px;flex:none;color:#597762}
+#tfSpiritualGuide .sg-reader-trigger svg{width:19px;height:19px;flex:none;color:var(--accent-primary,#4ecdc4)}
 #tfSpiritualGuide #sgChapterValue{font-variant-numeric:tabular-nums}
-#tfSpiritualGuide #sgPicker{position:fixed!important;inset:0!important;margin:auto!important;padding:0!important;width:min(91vw,550px)!important;max-width:91vw!important;height:fit-content!important;min-height:0!important;max-height:min(76dvh,620px)!important;border:1px solid #cfd6c8!important;border-radius:22px!important;background:var(--sg-paper)!important;color:var(--sg-ink)!important;box-shadow:0 20px 70px #0b211b66!important;overflow:hidden!important;font:500 15px/1.5 var(--sg-sans)!important}
+#tfSpiritualGuide #sgPicker{position:fixed!important;inset:0!important;margin:auto!important;padding:0!important;width:min(91vw,550px)!important;max-width:91vw!important;height:fit-content!important;min-height:0!important;max-height:min(76dvh,620px)!important;border:1px solid rgba(125,171,205,.26)!important;border-radius:22px!important;background:var(--sg-paper)!important;color:var(--sg-ink)!important;box-shadow:0 20px 70px #030817b8!important;overflow:hidden!important;font:500 15px/1.5 var(--sg-sans)!important}
 #tfSpiritualGuide #sgPicker:not([open]){display:none!important}
 #tfSpiritualGuide #sgPicker[open]{display:flex!important;flex-direction:column}
-#tfSpiritualGuide #sgPicker::backdrop{background:#102a22a8;backdrop-filter:blur(3px)}
+#tfSpiritualGuide #sgPicker::backdrop{background:#030817b8;backdrop-filter:blur(3px)}
 #tfSpiritualGuide .sg-picker-shell{display:flex;flex-direction:column;min-height:0;height:fit-content;max-height:min(76dvh,620px);width:100%}
-#tfSpiritualGuide .sg-picker-header{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:18px 20px!important;background:linear-gradient(115deg,#163b32,#305c48)!important;color:#fff9ed!important;border:0!important;position:static!important}
-#tfSpiritualGuide .sg-picker-kicker{display:block;color:#f2d59b!important;font:750 11px/1.4 var(--sg-sans)!important;letter-spacing:.09em;text-transform:uppercase}
-#tfSpiritualGuide .sg-picker-header h3{font:600 23px/1.25 var(--sg-serif)!important;color:#fff9ed!important;margin:3px 0 0!important;letter-spacing:-.025em}
+#tfSpiritualGuide .sg-picker-header{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:18px 20px!important;background:linear-gradient(115deg,#111d33,#213954)!important;color:#f4f8ff!important;border:0!important;position:static!important}
+#tfSpiritualGuide .sg-picker-kicker{display:block;color:#87f0e9!important;font:750 11px/1.4 var(--sg-sans)!important;letter-spacing:.09em;text-transform:uppercase}
+#tfSpiritualGuide .sg-picker-header h3{font:600 23px/1.25 var(--sg-serif)!important;color:#f4f8ff!important;margin:3px 0 0!important;letter-spacing:-.025em}
 #tfSpiritualGuide .sg-picker-meta{flex:none;padding:13px 18px 8px;border-bottom:1px solid var(--sg-line)}
-#tfSpiritualGuide .sg-picker-search{display:flex;align-items:center;gap:9px;background:#fffdf7;border:1px solid #cdd2c4;border-radius:12px;padding:0 12px}
-#tfSpiritualGuide .sg-picker-search svg{width:19px;height:19px;color:#597762;flex:none}
-#tfSpiritualGuide .sg-picker-search input{display:block!important;flex:1;min-width:0!important;width:100%!important;min-height:45px!important;padding:9px 0!important;background:transparent!important;border:0!important;border-radius:0!important;color:#233b2c!important;box-shadow:none!important;margin:0!important;font:550 16px/1.4 var(--sg-sans)!important}
-#tfSpiritualGuide #sgPickerCount{font:700 12px/1.4 var(--sg-sans)!important;color:#596e5e!important;margin:9px 0 3px!important;text-align:left!important}
-#tfSpiritualGuide .sg-picker-options{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9ba991 transparent;padding:6px 18px 18px;position:relative}
-#tfSpiritualGuide .sg-book-group h4{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 7px!important;color:#79571e!important;font:800 11px/1.35 var(--sg-sans)!important;text-transform:uppercase;letter-spacing:.09em}
-#tfSpiritualGuide .sg-group-count{color:#526858;font-variant-numeric:tabular-nums;letter-spacing:0}
+#tfSpiritualGuide .sg-picker-search{display:flex;align-items:center;gap:9px;background:var(--bg-tertiary,#1a1a2e);border:1px solid rgba(125,171,205,.26);border-radius:12px;padding:0 12px}
+#tfSpiritualGuide .sg-picker-search svg{width:19px;height:19px;color:var(--accent-primary,#4ecdc4);flex:none}
+#tfSpiritualGuide .sg-picker-search input{display:block!important;flex:1;min-width:0!important;width:100%!important;min-height:45px!important;padding:9px 0!important;background:transparent!important;border:0!important;border-radius:0!important;color:#e2eafa!important;box-shadow:none!important;margin:0!important;font:550 16px/1.4 var(--sg-sans)!important}
+#tfSpiritualGuide #sgPickerCount{font:700 12px/1.4 var(--sg-sans)!important;color:#a6b6ce!important;margin:9px 0 3px!important;text-align:left!important}
+#tfSpiritualGuide .sg-picker-options{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#52647e transparent;padding:6px 18px 18px;position:relative}
+#tfSpiritualGuide .sg-book-group h4{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 7px!important;color:var(--accent-primary,#4ecdc4)!important;font:800 11px/1.35 var(--sg-sans)!important;text-transform:uppercase;letter-spacing:.09em}
+#tfSpiritualGuide .sg-group-count{color:#a6b6ce;font-variant-numeric:tabular-nums;letter-spacing:0}
 #tfSpiritualGuide .sg-book-list{display:grid;gap:6px}
-#tfSpiritualGuide .sg-book-option{display:flex!important;align-items:center;gap:10px;width:100%!important;min-width:0!important;min-height:54px!important;margin:0!important;padding:8px 10px!important;border:1px solid #e1ded3!important;border-radius:12px!important;background:#fffdf7!important;color:#21392b!important;text-align:left!important;box-shadow:none!important;cursor:pointer}
-#tfSpiritualGuide .sg-book-option[aria-pressed="true"]{background:#e2ecdf!important;border-color:#809c80!important}
-#tfSpiritualGuide .sg-book-mark{width:34px;height:34px;flex:none;border-radius:10px;background:#eeeade;color:#6c785b;display:grid;place-items:center}
-#tfSpiritualGuide .sg-book-option[aria-pressed="true"] .sg-book-mark{background:#315d46;color:#fffaf0}
+#tfSpiritualGuide .sg-book-option{display:flex!important;align-items:center;gap:10px;width:100%!important;min-width:0!important;min-height:54px!important;margin:0!important;padding:8px 10px!important;border:1px solid rgba(125,171,205,.26)!important;border-radius:12px!important;background:var(--bg-tertiary,#1a1a2e)!important;color:#e2eafa!important;text-align:left!important;box-shadow:none!important;cursor:pointer}
+#tfSpiritualGuide .sg-book-option[aria-pressed="true"]{background:#1e3c49!important;border-color:#4ecdc4!important}
+#tfSpiritualGuide .sg-book-mark{width:34px;height:34px;flex:none;border-radius:10px;background:#152536;color:#a6b6ce;display:grid;place-items:center}
+#tfSpiritualGuide .sg-book-option[aria-pressed="true"] .sg-book-mark{background:#17616b;color:#f4f8ff}
 #tfSpiritualGuide .sg-book-mark svg{width:18px;height:18px}
 #tfSpiritualGuide .sg-book-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
-#tfSpiritualGuide .sg-book-copy strong{color:#21392b!important;font:750 15px/1.3 var(--sg-sans)!important}
-#tfSpiritualGuide .sg-book-copy small{color:#617363!important;font:550 11px/1.35 var(--sg-sans)!important}
-#tfSpiritualGuide .sg-picker-check{display:grid;place-items:center;width:22px;height:22px;flex:none;color:#315d46;visibility:hidden}
+#tfSpiritualGuide .sg-book-copy strong{color:#e2eafa!important;font:750 15px/1.3 var(--sg-sans)!important}
+#tfSpiritualGuide .sg-book-copy small{color:#a6b6ce!important;font:550 11px/1.35 var(--sg-sans)!important}
+#tfSpiritualGuide .sg-picker-check{display:grid;place-items:center;width:22px;height:22px;flex:none;color:var(--accent-primary,#4ecdc4);visibility:hidden}
 #tfSpiritualGuide .sg-picker-check svg{width:20px;height:20px}
 #tfSpiritualGuide .sg-book-option[aria-pressed="true"] .sg-picker-check{visibility:visible}
 #tfSpiritualGuide .sg-chapter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;padding:9px 0 2px}
-#tfSpiritualGuide .sg-chapter-option{display:grid!important;place-items:center;width:100%!important;min-width:0!important;min-height:47px!important;margin:0!important;padding:5px!important;border:1px solid #dcded0!important;border-radius:11px!important;background:#fffdf7!important;color:#274a37!important;box-shadow:none!important;font:750 15px/1.2 var(--sg-sans)!important;font-variant-numeric:tabular-nums!important;cursor:pointer}
-#tfSpiritualGuide .sg-chapter-option[aria-pressed="true"]{background:#28523e!important;color:#fff9eb!important;border-color:#28523e!important;box-shadow:inset 0 0 0 1px #d8c18c!important}
-#tfSpiritualGuide .sg-picker-empty{padding:15px 0;text-align:center;color:#56655c}
-@media(hover:hover){#tfSpiritualGuide .sg-reader-trigger:hover,#tfSpiritualGuide .sg-book-option:not([aria-pressed="true"]):hover,#tfSpiritualGuide .sg-chapter-option:not([aria-pressed="true"]):hover{background:#eff2e8!important;border-color:#9daf95!important}}
+#tfSpiritualGuide .sg-chapter-option{display:grid!important;place-items:center;width:100%!important;min-width:0!important;min-height:47px!important;margin:0!important;padding:5px!important;border:1px solid rgba(125,171,205,.26)!important;border-radius:11px!important;background:var(--bg-tertiary,#1a1a2e)!important;color:#e2eafa!important;box-shadow:none!important;font:750 15px/1.2 var(--sg-sans)!important;font-variant-numeric:tabular-nums!important;cursor:pointer}
+#tfSpiritualGuide .sg-chapter-option[aria-pressed="true"]{background:#17616b!important;color:#f4f8ff!important;border-color:#17616b!important;box-shadow:inset 0 0 0 1px #65cfc9!important}
+#tfSpiritualGuide .sg-picker-empty{padding:15px 0;text-align:center;color:var(--text-muted,#b1b7cb)}
+@media(hover:hover){#tfSpiritualGuide .sg-reader-trigger:hover,#tfSpiritualGuide .sg-book-option:not([aria-pressed="true"]):hover,#tfSpiritualGuide .sg-chapter-option:not([aria-pressed="true"]):hover{background:#1e3c49!important;border-color:#4ecdc4!important}}
 @media(min-width:560px){#tfSpiritualGuide .sg-book-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:370px){#tfSpiritualGuide .sg-picker-header{padding:15px!important}#tfSpiritualGuide .sg-picker-meta{padding-inline:13px}#tfSpiritualGuide .sg-picker-options{padding-inline:13px}#tfSpiritualGuide .sg-chapter-grid{gap:7px}}
 

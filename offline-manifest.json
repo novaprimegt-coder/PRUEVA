@@ -78,5 +78,7 @@
   "spiritual-confession.mjs",
   "manifest.webmanifest",
   "assets/pwa/taskflow-192.png",
-  "assets/pwa/taskflow-512.png"
+  "assets/pwa/taskflow-512.png",
+  "taskflow-personal-planner.js",
+  "taskflow-personal-planner.css"
 ]

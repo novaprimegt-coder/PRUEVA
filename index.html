@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><base href="./"><meta name="taskflow-edition" content="personal"><meta name="robots" content="noindex,nofollow,noarchive"><script src="./taskflow-media.js?v=1"></script><script src="./taskflow-personal.js?v=1.0.1"></script>
+<head><base href="./"><meta name="taskflow-edition" content="personal"><meta name="robots" content="noindex,nofollow,noarchive"><script src="./taskflow-media.js?v=1"></script><script src="./taskflow-personal.js?v=1.0.1"></script><script src="./taskflow-personal-planner.js?v=1.3.0"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a14">
@@ -4522,7 +4522,8 @@ position:absolute!important;top:50%!important;transform:translateY(-50%)!importa
 #windowContainer.window-container.open.tf-protocol-t12-finished #windowContent[data-tf-routine] .tf156-routine-list button.tf15-launch{display:none!important;}
 #windowContainer.window-container.open #windowContent[data-tf-routine='mentalist']:has(.tf156-routine-list button.tf15-launch) button.tfm-start{display:none!important;}
 #windowContainer.window-container.open.tf-protocol-t12-locked #windowContent[data-tf-routine] .v85-routine-modal-head > .window-close{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
-#windowContainer.window-container.open.tf-protocol-t12-finished #windowContent[data-tf-routine] .v85-routine-modal-head > .window-close{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}</style><link id="tfChromaticV210" rel="stylesheet" href="./taskflow-chromatic-v210.css?v=f19837433b80&amp;release=211-modals-center"><link id="tfAnimeV212" rel="stylesheet" href="./taskflow-anime-v212.css?v=f19837433b80&amp;release=212-polish"><link id="tfVisualV214" rel="stylesheet" href="./taskflow-visual-v214.css?v=f19837433b80&amp;release=214-218"></head>
+#windowContainer.window-container.open.tf-protocol-t12-finished #windowContent[data-tf-routine] .v85-routine-modal-head > .window-close{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}</style><link id="tfChromaticV210" rel="stylesheet" href="./taskflow-chromatic-v210.css?v=f19837433b80&amp;release=211-modals-center"><link id="tfAnimeV212" rel="stylesheet" href="./taskflow-anime-v212.css?v=f19837433b80&amp;release=212-polish"><link id="tfVisualV214" rel="stylesheet" href="./taskflow-visual-v214.css?v=f19837433b80&amp;release=214-218"><link rel="stylesheet" href="./taskflow-personal-planner.css?v=1.3.0">
+</head>
 <body><div id="tfPermissionGateT52" role="dialog" aria-modal="true" aria-labelledby="tf161ClockLocationTitle" hidden></div><script id="tfPermissionsT52Early">(() => {
 'use strict';
 if (window.__tfPermissionsV53) return;
@@ -4726,10 +4727,6 @@ resumeLocation();
         <div class="quick-actions-panel tf-v91-actions-panel">
             <div class="quick-actions-title">Acciones rápidas</div>
             <div class="quick-actions-grid tf-v91-actions-grid">
-                <button class="quick-action-btn" id="btnPolicies" type="button">
-                    <span class="quick-action-icon policy"><svg class="tf-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-2.8 8.1-7 10-4.2-1.9-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg></span>
-                    <span>Políticas</span>
-                </button>
                 
                 
             </div>
@@ -4846,7 +4843,7 @@ resumeLocation();
 
     <script>
         // V63 · Políticas bajo demanda: no ocupan el DOM mientras están cerradas.
-        window.__TF_POLICY_MARKUP = "<section class=\"policy-page\" id=\"policyPage\" aria-hidden=\"true\" aria-label=\"Uso personal de TaskFlow\">\n <header class=\"policy-page-bar\"><div class=\"policy-page-title\"><strong>TaskFlow · Uso personal</strong></div><button id=\"policyPageClose\" type=\"button\" aria-label=\"Volver a TaskFlow\">Volver</button></header>\n <main class=\"policy-page-body policy-page-inner\"><div class=\"policy-document policy-shell\"><h2>Información y control de tus datos</h2>\n <section class=\"policy-section\" id=\"pol-personal\"><h3>Tu espacio personal</h3><p>Esta copia organiza tus hábitos, tareas, categorías, cursos, rutinas, progreso y presupuesto. Todas sus funciones personales están disponibles sin contratación de planes.</p></section>\n <section class=\"policy-section\" id=\"pol-storage\"><h3>Almacenamiento y cuenta</h3><p>El navegador guarda datos en este dispositivo. Al iniciar sesión, Firebase autentica la cuenta y sincroniza su información con el mismo proyecto de TaskFlow. La cuenta utiliza el mismo espacio de datos que la aplicación original. Los cambios sincronizados pueden aparecer también allí.</p><p>Conserva copias de seguridad de tu información. Borrar los datos del navegador puede eliminar contenido que todavía no se haya sincronizado.</p></section>\n <section class=\"policy-section\" id=\"pol-permissions\"><h3>Permisos del dispositivo</h3><p>La ubicación permite ajustar el reloj y el cambio de día regional. Las notificaciones, el sonido y los archivos dependen de tus permisos y de las funciones admitidas por el navegador. Puedes administrarlos desde el dispositivo.</p></section>\n <section class=\"policy-section\" id=\"pol-control\"><h3>Control y uso responsable</h3><p>Puedes editar y eliminar tus registros y exportar las rutinas mediante las funciones disponibles. Los reinicios y los cambios de cuenta se aplican según su confirmación. Al usar el mismo Firebase, eliminar la cuenta afecta el acceso a la aplicación original.</p><p>Las rutinas son herramientas de organización personal. Adapta las actividades a tu salud, tu tiempo y tus posibilidades.</p></section>\n <section class=\"policy-section\" id=\"pol-availability\"><h3>Funcionamiento</h3><p>No hay cuotas comerciales de tareas, hábitos, categorías o cursos en esta copia. La capacidad real depende del almacenamiento del dispositivo, la conexión y las cuotas de los proveedores. Las reglas de progreso y recompensas se conservan.</p></section>\n </div></main><div class=\"policy-page-bottom\"><button id=\"policyPageCloseBottom\" type=\"button\">Entendido · Volver a TaskFlow</button></div></section>";
+        window.__TF_POLICY_MARKUP = "";
         // V44 · Contención de errores y recuperación de interfaz
         let __tfErrorNoticeAt=0;
         function showRecoveryNotice(message){
@@ -5418,6 +5415,7 @@ resumeLocation();
 
             // ==================== FUNCIÓN rerenderCurrentContext ====================
             function rerenderCurrentContext() {
+                renderPersonalPlanningHome();
                 if (currentCourseId && typeof renderCourseView === 'function') {
                     const course = courses.find(c => c.id === currentCourseId);
                     if (course) {
@@ -5571,8 +5569,7 @@ resumeLocation();
 
                 if (groupTitle !== 'Perdidas / Vencidas') {
                     check.onclick = () => {
-                        toggleTask(task.id);
-                        renderGlobalTasksView();
+                        if(groupTitle==='Próximas entregas'){currentCategoryId=null;currentCourseId=null;toggleTask(task.id);renderPersonalPlanningHome();}else{toggleTask(task.id);renderGlobalTasksView();}
                     };
                 }
 
@@ -5581,9 +5578,7 @@ resumeLocation();
                 const taskTitle = SafeDOM.createElement('div', 'task-title', task.title || '');
                 const metaDiv = SafeDOM.createElement('div', 'task-meta');
 
-                if (task.dueDate) {
-                    metaDiv.appendChild(SafeDOM.createElement('span', '', `📅 ${task.dueDate}`));
-                }
+                TaskFlowPlanner.paintTask(taskItem,metaDiv,task,getGuatemalaNowParts());
 
                 info.appendChild(taskTitle);
                 info.appendChild(metaDiv);
@@ -5596,7 +5591,7 @@ resumeLocation();
                 const actions = SafeDOM.createElement('div', 'list-item-actions');
 
                 const editAction = createIconButton('list-action edit', 'fas fa-edit', () => {
-                    showEditTaskDialog(task);
+                    if(groupTitle==='Próximas entregas'){currentCategoryId=null;currentCourseId=null;}showEditTaskDialog(task);
                 });
 
                 const deleteAction = createIconButton('list-action delete', 'fas fa-trash', () => {
@@ -5607,8 +5602,7 @@ resumeLocation();
                         danger: true,
                         iconClass: 'fas fa-trash-alt',
                         onConfirm: () => {
-                            deleteTask(task.id);
-                            renderGlobalTasksView();
+                            if(groupTitle==='Próximas entregas'){currentCategoryId=null;currentCourseId=null;deleteTask(task.id);renderPersonalPlanningHome();}else{deleteTask(task.id);renderGlobalTasksView();}
                         }
                     });
                 });
@@ -5744,6 +5738,7 @@ resumeLocation();
                     const categoryHeader = SafeDOM.createElement('div', 'tasks-subgroup-header');
                     categoryHeader.appendChild(SafeDOM.createElement('i', 'fas fa-folder'));
                     categoryHeader.appendChild(SafeDOM.createElement('span', '', categoryGroup.category.label));
+                    const plannedCat=categories.find(c=>c.id===categoryGroup.category.id);if(plannedCat)categoryHeader.appendChild(SafeDOM.createElement('small','tfp-category-time',TaskFlowPlanner.scheduleText(plannedCat)));
                     categoryBlock.appendChild(categoryHeader);
 
                     if (categoryGroup.category.type === 'courses') {
@@ -6288,16 +6283,19 @@ resumeLocation();
                     dueInputValue = `${y}-${m}-${d}`;
                 }
                 dueGroup.appendChild(createPremiumDateField('editTaskDue', dueInputValue));
+                const dueHour = TaskFlowPlanner.dueField(task.personalDueTime);
                 
                 const actions = SafeDOM.createElement('div', 'form-actions');
                 const saveBtn = createButtonWithIcon('btn btn-primary btn-block', 'fas fa-save', 'Guardar', () => {
                     const newTitle = document.getElementById('editTaskTitle').value;
                     if (!newTitle) { showToast("Escribe un título", "warn"); return; }
                     const newDueDate = formatInputDateToDMY(document.getElementById('editTaskDue').value);
+                    if (dueHour.input.value && !newDueDate) { showToast('Indica la fecha de entrega para asignar una hora.', 'warn'); return; }
                     updateTask(task.id, {
                         title: newTitle,
                         description: document.getElementById('editTaskDesc').value,
                         dueDate: newDueDate,
+                        personalDueTime: newDueDate ? dueHour.input.value : "",
                         priority: task.priority || "medium"
                     });
                     rerenderCurrentContext();
@@ -6307,6 +6305,7 @@ resumeLocation();
                 form.appendChild(descGroup);
                 form.appendChild(createdGroup);
                 form.appendChild(dueGroup);
+                form.appendChild(dueHour.wrap);
                 form.appendChild(actions);
                 modalContent.appendChild(form);
                 document.getElementById('windowContainer').classList.add('open');
@@ -6489,12 +6488,13 @@ resumeLocation();
             /* V44: definición antigua de addCategory eliminada para evitar duplicidad. */
 
 
-            function updateCategory(id, name, icon, orderNumber) {
+            function updateCategory(id, name, icon, orderNumber, personalSchedule) {
                 const cat = categories.find(c => c.id === id);
                 if (cat) {
                     cat.name = tfNormalizeSingleLine(name, 140);
                     if (icon) cat.icon = icon;
                     cat.orderNumber = getOrderNumber(orderNumber);
+                    if (cat.type !== "tasks" && personalSchedule) cat.personalHabitSchedule = personalSchedule;
                     saveToStorage();
                     rerenderCurrentContext();
                     showToast("Categoría actualizada", "ok");
@@ -7129,7 +7129,7 @@ resumeLocation();
                 SafeDOM.clear(todayTasksList);
                 if (filteredTasks.length === 0 && filteredHabits.length === 0) { todayTasksList.appendChild(SafeDOM.createElement('div', 'empty-state', '🔍 Sin resultados')); }
                 else {
-                    filteredTasks.forEach(task => { const item = SafeDOM.createElement('div', 'today-task-item'); const check = SafeDOM.createElement('div', `today-task-check ${task.completed ? 'checked' : ''}`, task.completed ? '✓' : ''); check.onclick = () => { toggleTask(task.id); searchInput.oninput(); }; const info = SafeDOM.createElement('div', 'today-task-info'); info.appendChild(SafeDOM.createElement('div', 'today-task-title', task.title || '')); const meta = SafeDOM.createElement('div', 'today-task-meta'); if (task.dueDate) meta.appendChild(SafeDOM.createElement('span', '', `📅 ${task.dueDate}`)); info.appendChild(meta); if (task.description && task.description.trim()) { const desc = SafeDOM.createElement("div", "task-description-detail", task.description || ''); info.appendChild(desc); } item.appendChild(check); item.appendChild(info); todayTasksList.appendChild(item); });
+                    filteredTasks.forEach(task => { const item = SafeDOM.createElement('div', 'today-task-item'); const check = SafeDOM.createElement('div', `today-task-check ${task.completed ? 'checked' : ''}`, task.completed ? '✓' : ''); check.onclick = () => { toggleTask(task.id); searchInput.oninput(); }; const info = SafeDOM.createElement('div', 'today-task-info'); info.appendChild(SafeDOM.createElement('div', 'today-task-title', task.title || '')); const meta = SafeDOM.createElement('div', 'today-task-meta'); TaskFlowPlanner.paintTask(item,meta,task,getGuatemalaNowParts()); info.appendChild(meta); if (task.description && task.description.trim()) { const desc = SafeDOM.createElement("div", "task-description-detail", task.description || ''); info.appendChild(desc); } item.appendChild(check); item.appendChild(info); todayTasksList.appendChild(item); });
                     filteredHabits.forEach(habit => { const item = SafeDOM.createElement('div', 'today-task-item'); const check = SafeDOM.createElement('div', `today-task-check ${habit.completed ? 'checked' : ''}`, habit.completed ? '✓' : ''); check.onclick = () => { toggleHabit(habit.id); searchInput.oninput(); }; const info = SafeDOM.createElement('div', 'today-task-info'); const titleNode = SafeDOM.createElement('div', 'today-task-title', ''); tfFillTextWithIcon(titleNode, habit.icon || 'ico:repeat', habit.name, 'ico:repeat'); info.appendChild(titleNode); const meta = SafeDOM.createElement('div', 'today-task-meta'); const catName = categories.find(c => c.id === habit.categoryId)?.name || habit.categoryId; meta.appendChild(SafeDOM.createElement('span', '', `📌 ${catName}`)); info.appendChild(meta); item.appendChild(check); item.appendChild(info); todayTasksList.appendChild(item); });
                 }
             };
@@ -7211,7 +7211,7 @@ resumeLocation();
                     });
             }
 
-            function addCategory(name, icon, type, orderNumber) {
+            function addCategory(name, icon, type, orderNumber, personalSchedule) {
                 if (!name || !name.trim()) { showToast('Nombre obligatorio', 'warn'); return null; }
                 const safeType = ['simple', 'courses', 'tasks'].includes(type) ? type : 'simple';
                 const newCategory = {
@@ -7222,6 +7222,7 @@ resumeLocation();
                     purpose: safeType === 'tasks' ? 'tasks' : 'habits',
                     orderNumber: getOrderNumber(orderNumber)
                 };
+                if (safeType !== "tasks" && personalSchedule) newCategory.personalHabitSchedule = personalSchedule;
                 categories.push(newCategory);
                 saveToStorage();
                 rerenderCurrentContext();
@@ -7238,6 +7239,7 @@ resumeLocation();
                     return null;
                 }
                 const dueDateDMY = formatInputDateToDMY(taskData.dueDate || '');
+                if (taskData.personalDueTime && !dueDateDMY) { showToast("Indica la fecha de entrega para asignar una hora.", "warn"); return null; }
                 const newTask = {
                     id: generateId(),
                     title: tfNormalizeSingleLine(taskData.title, 180),
@@ -7246,6 +7248,7 @@ resumeLocation();
                     courseId: null,
                     completed: false,
                     dueDate: dueDateDMY,
+                    personalDueTime: dueDateDMY && TaskFlowPlanner.time(taskData.personalDueTime)!==null ? taskData.personalDueTime : "",
                     priority: 'medium',
                     createdAt: Date.now(),
                     completedAt: null,
@@ -7469,6 +7472,7 @@ resumeLocation();
                     onClick: () => { currentCategoryId = 'tareas_global'; currentCourseId = null; renderGlobalTasksView(); closeSideMenu(); }
                 }));
 
+                menuItems.appendChild(createMenuHubItemV27({id:'personal_time',icon:'ico:clock',title:'Mi tiempo disponible',subtitle:'Descanso, compromisos y horarios libres',active:false,kind:'task',onClick:()=>{closeSideMenu();openPersonalTime();}}));
                 const addCategoryBtn = createMenuHubItemV27({
                     id: 'new_category', icon: 'svg:add', title: 'Nueva categoría',
                     subtitle: 'Hábitos simple · Hábitos especial · Tareas',
@@ -7487,7 +7491,7 @@ resumeLocation();
                             id: cat.id,
                             icon: cat.icon || (cat.type === 'courses' ? 'svg:special' : 'svg:habitCategory'),
                             title: cat.name,
-                            subtitle: `${cat.type === 'courses' ? 'Especial' : 'Simple'} · ${pending} pendiente${pending !== 1 ? 's' : ''}`,
+                            subtitle: `${cat.type === 'courses' ? 'Especial' : 'Simple'} · ${pending} pendiente${pending !== 1 ? 's' : ''} · ${TaskFlowPlanner.scheduleText(cat)}`,
                             active: currentCategoryId === cat.id && !currentCourseId,
                             kind: 'habit-category',
                             onClick: () => { currentCategoryId = cat.id; currentCourseId = null; renderCategoryView(); closeSideMenu(); }
@@ -7602,7 +7606,39 @@ resumeLocation();
                 protocol.innerHTML=`<div class="v79-protocol-title">PROTOCOLO DE RECUPERACIÓN</div><div><b>1</b><span>Identifica exactamente qué obligación falló.</span></div><div><b>2</b><span>Completa hoy todas las obligaciones activas sin dejar pendientes.</span></div><div><b>3</b><span>Cierra el día perfecto y evita repetir el mismo fallo en el siguiente ciclo.</span></div>`;
                 panel.appendChild(protocol);
             }
+            function openPersonalTime(){
+                currentCategoryId=null;currentCourseId=null;
+                const content=document.getElementById('windowContent');SafeDOM.clear(content);
+                const head=SafeDOM.createElement('div','window-header-main');head.appendChild(SafeDOM.createElement('h2','','Mi tiempo disponible'));head.appendChild(createIconButton('window-close','fas fa-times',closeWindow));content.appendChild(head);
+                content.appendChild(TaskFlowPlanner.planner({getState:()=>({settings:meta.personalAvailability,categories,habits}),onSave:value=>{meta.personalAvailability=value;saveToStorage(true);renderPersonalPlanningHome();},now:getGuatemalaNowParts,notify:showToast}));
+                document.getElementById('windowContainer').classList.add('open');
+            }
+            function renderPersonalPlanningHome(){
+                const wrap=document.querySelector('.wrap');if(!wrap)return;
+                let box=document.getElementById('tfPersonalPlanningHome');
+                if(!box){box=SafeDOM.createElement('section','dashboard-card tfp-home');box.id='tfPersonalPlanningHome';const anchor=document.querySelector('.reset-countdown-card');if(anchor)anchor.after(box);else wrap.prepend(box);}
+                SafeDOM.clear(box);
+                const p=getGuatemalaNowParts(),date=TaskFlowPlanner.dateFromParts(p),result=TaskFlowPlanner.calculate(meta.personalAvailability,categories,habits,date);
+                const left=SafeDOM.createElement('div','tfp-home-text');left.appendChild(SafeDOM.createElement('span','tfp-overline','PLANIFICACIÓN PERSONAL'));left.appendChild(SafeDOM.createElement('h3','', 'Mi tiempo disponible'));
+                left.appendChild(SafeDOM.createElement('p','tfp-help',result?TaskFlowPlanner.mins(result.available)+' libres hoy según tu horario'+(result.incomplete.length?' · Hay categorías sin programar':''):'Registra tus horarios para conocer el tiempo libre.'));
+                const head=SafeDOM.createElement('div','tfp-home-head');head.appendChild(left);head.appendChild(createButtonWithIcon('btn btn-sm','fas fa-clock','Ver horario',openPersonalTime));box.appendChild(head);
+                const soon=tasks.map(task=>({task,state:TaskFlowPlanner.dueInfo(task,p)})).filter(x=>x.state&&['today','soon'].includes(x.state.tone)).sort((a,b)=>a.state.days-b.state.days||(a.task.personalDueTime||'23:59').localeCompare(b.task.personalDueTime||'23:59'));
+                if(soon.length){box.appendChild(SafeDOM.createElement('h4','tfp-heading','Próximas entregas'));for(const {task} of soon)box.appendChild(renderGlobalTaskItem(task,'Próximas entregas'));}
+            }
+            function refreshPersonalDeadlines(){
+                if(document.hidden)return;
+                const p=getGuatemalaNowParts(),date=TaskFlowPlanner.dateFromParts(p);
+                if(window.__tfPersonalPlanningDate!==date){window.__tfPersonalPlanningDate=date;renderPersonalPlanningHome();}
+                for(const row of document.querySelectorAll('[data-tfp-task-id]')){
+                    const task=tasks.find(t=>String(t.id)===row.dataset.tfpTaskId);if(!task)continue;
+                    const state=TaskFlowPlanner.dueInfo(task,p);
+                    for(const tone of ['soon','today','expired'])row.classList.toggle('tfp-due-'+tone,state?.tone===tone);
+                    const status=row.querySelector('.tfp-deadline-status');if(status)status.textContent=state?.label||'Pendiente';
+                    const badge=row.querySelector('.tfp-badge');if(badge)badge.textContent=state?.label||'';
+                }
+            }
             function renderDashboard() {
+                renderPersonalPlanningHome();
                 v48RenderWeek();
                 v48RenderPenalties();
                 const searchCard=document.getElementById('v47SearchResultsCard');if(searchCard&&!document.getElementById('searchInput')?.value.trim())searchCard.hidden=true;
@@ -7725,7 +7761,7 @@ resumeLocation();
                     const info = SafeDOM.createElement('div', 'list-item-info');
                     info.appendChild(SafeDOM.createElement('div', 'list-item-title', task.title));
                     const metaDiv = SafeDOM.createElement('div', 'list-item-meta');
-                    if (task.dueDate) metaDiv.appendChild(SafeDOM.createElement('span', 'v27-chip task', `📅 ${task.dueDate}`));
+                    TaskFlowPlanner.paintTask(item,metaDiv,task,getGuatemalaNowParts());
                     if (task.completed) metaDiv.appendChild(SafeDOM.createElement('span', 'v27-chip success', 'Completada'));
                     else if (isTaskExpired(task)) metaDiv.appendChild(SafeDOM.createElement('span', 'v27-chip danger', 'Vencida'));
                     info.appendChild(metaDiv);
@@ -7750,15 +7786,16 @@ resumeLocation();
                 const desc = SafeDOM.createElement('textarea','form-textarea'); desc.placeholder='Detalles opcionales'; descG.appendChild(desc);
                 const dueG = SafeDOM.createElement('div','form-group'); dueG.appendChild(SafeDOM.createElement('label','form-label','Fecha de entrega'));
                 const due = createPremiumDateField(`v27TaskDue_${category.id}`); dueG.appendChild(due);
+                const dueHour = TaskFlowPlanner.dueField();
                 const actions = SafeDOM.createElement('div','form-actions');
                 const create = createButtonWithIcon('btn btn-primary btn-block','fas fa-plus','Crear tarea',()=>{
                     if (!title.value.trim()) { showToast('Escribe el título de la tarea','warn'); return; }
                     const dateInput = due.querySelector ? due.querySelector('input') : null;
-                    const result = addTask({ title:title.value, description:desc.value, dueDate:dateInput ? dateInput.value : '', categoryId:category.id, priority:'medium' });
-                    if (result) { title.value=''; desc.value=''; if(dateInput) dateInput.value=''; if(refreshFn) refreshFn(); }
+                    const result = addTask({ title:title.value, description:desc.value, dueDate:dateInput ? dateInput.value : '', personalDueTime:dueHour.input.value, categoryId:category.id, priority:'medium' });
+                    if (result) { title.value=''; desc.value=''; dueHour.input.value=''; if(dateInput) dateInput.value=''; if(refreshFn) refreshFn(); }
                 });
                 actions.appendChild(create);
-                stack.appendChild(titleG); stack.appendChild(descG); stack.appendChild(dueG); stack.appendChild(actions); card.appendChild(stack);
+                stack.appendChild(titleG); stack.appendChild(descG); stack.appendChild(dueG); stack.appendChild(dueHour.wrap); stack.appendChild(actions); card.appendChild(stack);
                 return card;
             }
 
@@ -7776,6 +7813,7 @@ resumeLocation();
                 actionsHeader.appendChild(createButtonWithIcon('btn btn-sm','fas fa-edit','Editar',()=>showEditCategoryDialog(category)));
                 actionsHeader.appendChild(createButtonWithIcon('btn btn-sm btn-danger','fas fa-trash','Eliminar',()=>openConfirmDialog({title:'Eliminar categoría',message:`Se eliminará "${category.name}" y todo su contenido. ¿Continuar?`,okText:'Eliminar',danger:true,iconClass:'fas fa-trash-alt',onConfirm:()=>{deleteCategory(category.id);currentCategoryId=category.type==='tasks'?'tareas_global':'habitos_global';closeWindow();renderAll();}})));
                 windowContent.appendChild(actionsHeader);
+                if(category.type!=='tasks') windowContent.appendChild(SafeDOM.createElement('div','tfp-schedule-card','Horario · '+TaskFlowPlanner.scheduleText(category)));
                 if (category.type === 'tasks') renderTaskCategoryViewV27(category);
                 else if (category.type === 'courses') renderCoursesView(category);
                 else renderSimpleCategoryView(category);
@@ -7886,8 +7924,10 @@ resumeLocation();
                 const today=tasks.filter(t=>!t.completed&&t.dueDate&&isToday(t.dueDate)&&!isTaskExpired(t));
                 const pending=tasks.filter(t=>!t.completed&&!isTaskExpired(t)&&(!t.dueDate||!isToday(t.dueDate)));
                 const completed=tasks.filter(t=>t.completed); const expired=tasks.filter(t=>isTaskExpired(t)&&!t.completed);
-                windowContent.appendChild(renderTaskGroup('Para hoy','fa-calendar-day',today,'#4ecdc4'));
-                windowContent.appendChild(renderTaskGroup('Pendientes','fa-clock',pending,'#ffcc00'));
+                const approaching=pending.filter(t=>TaskFlowPlanner.dueInfo(t,getGuatemalaNowParts())?.tone==='soon');
+                windowContent.appendChild(renderTaskGroup('Entrega hoy','fa-calendar-day',today,'#ff5555'));
+                if(approaching.length)windowContent.appendChild(renderTaskGroup('Próximas entregas (2 días)','fa-calendar-alt',approaching,'#36d96a'));
+                windowContent.appendChild(renderTaskGroup('Pendientes','fa-clock',pending.filter(t=>!approaching.includes(t)),'#ffcc00'));
                 windowContent.appendChild(renderTaskGroup('Completadas','fa-check-circle',completed,'#36d96a'));
                 if(expired.length) windowContent.appendChild(renderTaskGroup('Vencidas','fa-exclamation-triangle',expired,'#ff5555'));
                 document.getElementById('windowContainer').classList.add('open');
@@ -7902,9 +7942,9 @@ resumeLocation();
                 const catG=SafeDOM.createElement('div','form-group');catG.appendChild(SafeDOM.createElement('label','form-label','Categoría *'));const select=SafeDOM.createElement('select','form-select');taskCats.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.name;select.appendChild(o);});catG.appendChild(select);
                 const titleG=SafeDOM.createElement('div','form-group');titleG.appendChild(SafeDOM.createElement('label','form-label','Título *'));const title=SafeDOM.createElement('input','form-input');titleG.appendChild(title);
                 const descG=SafeDOM.createElement('div','form-group');descG.appendChild(SafeDOM.createElement('label','form-label','Descripción'));const desc=SafeDOM.createElement('textarea','form-textarea');descG.appendChild(desc);
-                const dueG=SafeDOM.createElement('div','form-group');dueG.appendChild(SafeDOM.createElement('label','form-label','Fecha de entrega'));const dueWrap=createPremiumDateField('v27GlobalTaskDue');dueG.appendChild(dueWrap);
-                const actions=SafeDOM.createElement('div','form-actions');actions.appendChild(createButtonWithIcon('btn btn-primary btn-block','fas fa-plus','Crear tarea',()=>{const input=dueWrap.querySelector('input');const result=addTask({title:title.value,description:desc.value,dueDate:input?input.value:'',categoryId:select.value,priority:'medium'});if(result)renderGlobalTasksView();}));
-                form.appendChild(catG);form.appendChild(titleG);form.appendChild(descG);form.appendChild(dueG);form.appendChild(actions);modal.appendChild(form);document.getElementById('windowContainer').classList.add('open');
+                const dueG=SafeDOM.createElement('div','form-group');dueG.appendChild(SafeDOM.createElement('label','form-label','Fecha de entrega'));const dueWrap=createPremiumDateField('v27GlobalTaskDue');dueG.appendChild(dueWrap);const dueHour=TaskFlowPlanner.dueField();
+                const actions=SafeDOM.createElement('div','form-actions');actions.appendChild(createButtonWithIcon('btn btn-primary btn-block','fas fa-plus','Crear tarea',()=>{const input=dueWrap.querySelector('input');const result=addTask({title:title.value,description:desc.value,dueDate:input?input.value:'',personalDueTime:dueHour.input.value,categoryId:select.value,priority:'medium'});if(result)renderGlobalTasksView();}));
+                form.appendChild(catG);form.appendChild(titleG);form.appendChild(descG);form.appendChild(dueG);form.appendChild(dueHour.wrap);form.appendChild(actions);modal.appendChild(form);document.getElementById('windowContainer').classList.add('open');
             }
 
             function showCreateHabitDialogV27() {
@@ -7934,14 +7974,14 @@ resumeLocation();
                 const simple=makeType('simple','habit','Hábitos · Simple','Una lista directa de hábitos');const special=makeType('courses','special','Hábitos · Especial','Organiza por subcategorías');const task=makeType('tasks','tasks','Tareas','Solo tareas y entregas');typeG.appendChild(picker);
                 const nameG=SafeDOM.createElement('div','form-group');nameG.appendChild(SafeDOM.createElement('label','form-label','Nombre *'));const name=SafeDOM.createElement('input','form-input');name.placeholder='Ej. Salud, Estudio, Pendientes';nameG.appendChild(name);
                 const row=SafeDOM.createElement('div','v27-form-grid');const iconG=SafeDOM.createElement('div','form-group');iconG.appendChild(SafeDOM.createElement('label','form-label','Icono'));const categoryIconPicker=tfBuildIconPicker('ico:repeat','ico:repeat');const icon=categoryIconPicker.input;iconG.appendChild(categoryIconPicker.wrap);const orderG=SafeDOM.createElement('div','form-group');orderG.appendChild(SafeDOM.createElement('label','form-label','Orden'));const order=SafeDOM.createElement('input','form-input');order.type='number';order.min='1';order.placeholder='Automático';orderG.appendChild(order);row.appendChild(iconG);row.appendChild(orderG);
-                let selectedType=['simple','courses','tasks'].includes(preferredType)?preferredType:'simple';const setType=v=>{selectedType=v;[simple,special,task].forEach(b=>b.classList.toggle('active',b.dataset.value===v));const preset=v==='tasks'?'ico:document':v==='courses'?'ico:badge':'ico:repeat';categoryIconPicker.setValue(preset);};simple.onclick=()=>setType('simple');special.onclick=()=>setType('courses');task.onclick=()=>setType('tasks');const actions=SafeDOM.createElement('div','form-actions');actions.appendChild(createButtonWithIcon('btn btn-primary btn-block','fas fa-plus','Crear categoría',()=>{if(!name.value.trim()){showToast('Nombre obligatorio','warn');return;}const result=addCategory(name.value,icon.value,selectedType,order.value);if(result){currentCategoryId=result.id;currentCourseId=null;renderCategoryView();}}));
-                form.appendChild(typeG);form.appendChild(nameG);form.appendChild(row);form.appendChild(actions);modal.appendChild(form);setType(selectedType);document.getElementById('windowContainer').classList.add('open');
+                const planning=TaskFlowPlanner.scheduleFields();let selectedType=['simple','courses','tasks'].includes(preferredType)?preferredType:'simple';const setType=v=>{selectedType=v;planning.box.hidden=v==='tasks';[simple,special,task].forEach(b=>b.classList.toggle('active',b.dataset.value===v));const preset=v==='tasks'?'ico:document':v==='courses'?'ico:badge':'ico:repeat';categoryIconPicker.setValue(preset);};simple.onclick=()=>setType('simple');special.onclick=()=>setType('courses');task.onclick=()=>setType('tasks');const actions=SafeDOM.createElement('div','form-actions');actions.appendChild(createButtonWithIcon('btn btn-primary btn-block','fas fa-plus','Crear categoría',()=>{if(!name.value.trim()){showToast('Nombre obligatorio','warn');return;}let schedule;try{if(selectedType!=='tasks')schedule=planning.read();}catch(e){showToast(e.message,'warn');return;}const result=addCategory(name.value,icon.value,selectedType,order.value,schedule);if(result){currentCategoryId=result.id;currentCourseId=null;renderCategoryView();}}));
+                form.appendChild(typeG);form.appendChild(nameG);form.appendChild(row);form.appendChild(planning.box);form.appendChild(actions);modal.appendChild(form);setType(selectedType);document.getElementById('windowContainer').classList.add('open');
             }
 
             function showEditCategoryDialog(category) {
                 const modal=document.getElementById('windowContent');SafeDOM.clear(modal);const head=SafeDOM.createElement('div','window-header-main');head.appendChild(SafeDOM.createElement('h2','',`Editar ${category.name}`));head.appendChild(createIconButton('window-close','fas fa-times',()=>renderCategoryView()));modal.appendChild(head);
                 const locked=SafeDOM.createElement('div',`v27-info-strip ${categoryKindV27(category)==='tasks'?'task':'habit'}`,`Tipo: ${categoryTypeLabelV27(category)} · El tipo queda bloqueado para proteger el contenido.`);modal.appendChild(locked);
-                const form=SafeDOM.createElement('div','form-stack');const nameG=SafeDOM.createElement('div','form-group');nameG.appendChild(SafeDOM.createElement('label','form-label','Nombre'));const name=SafeDOM.createElement('input','form-input');name.value=category.name;nameG.appendChild(name);const grid=SafeDOM.createElement('div','v27-form-grid');const iconG=SafeDOM.createElement('div','form-group');iconG.appendChild(SafeDOM.createElement('label','form-label','Icono'));const editCategoryIconPicker=tfBuildIconPicker(category.icon||'ico:folder',category.type==='tasks'?'ico:document':category.type==='courses'?'ico:badge':'ico:repeat');const icon=editCategoryIconPicker.input;iconG.appendChild(editCategoryIconPicker.wrap);const orderG=SafeDOM.createElement('div','form-group');orderG.appendChild(SafeDOM.createElement('label','form-label','Orden'));const order=SafeDOM.createElement('input','form-input');order.type='number';order.min='1';order.value=category.orderNumber??'';orderG.appendChild(order);grid.appendChild(iconG);grid.appendChild(orderG);const actions=SafeDOM.createElement('div','form-actions');actions.appendChild(createButtonWithIcon('btn btn-primary btn-block','fas fa-save','Guardar cambios',()=>{if(!name.value.trim()){showToast('Nombre obligatorio','warn');return;}updateCategory(category.id,name.value,icon.value,order.value);renderCategoryView();}));form.appendChild(nameG);form.appendChild(grid);form.appendChild(actions);modal.appendChild(form);document.getElementById('windowContainer').classList.add('open');
+                const form=SafeDOM.createElement('div','form-stack');const nameG=SafeDOM.createElement('div','form-group');nameG.appendChild(SafeDOM.createElement('label','form-label','Nombre'));const name=SafeDOM.createElement('input','form-input');name.value=category.name;nameG.appendChild(name);const grid=SafeDOM.createElement('div','v27-form-grid');const iconG=SafeDOM.createElement('div','form-group');iconG.appendChild(SafeDOM.createElement('label','form-label','Icono'));const editCategoryIconPicker=tfBuildIconPicker(category.icon||'ico:folder',category.type==='tasks'?'ico:document':category.type==='courses'?'ico:badge':'ico:repeat');const icon=editCategoryIconPicker.input;iconG.appendChild(editCategoryIconPicker.wrap);const orderG=SafeDOM.createElement('div','form-group');orderG.appendChild(SafeDOM.createElement('label','form-label','Orden'));const order=SafeDOM.createElement('input','form-input');order.type='number';order.min='1';order.value=category.orderNumber??'';orderG.appendChild(order);grid.appendChild(iconG);grid.appendChild(orderG);const actions=SafeDOM.createElement('div','form-actions');actions.appendChild(createButtonWithIcon('btn btn-primary btn-block','fas fa-save','Guardar cambios',()=>{if(!name.value.trim()){showToast('Nombre obligatorio','warn');return;}let schedule;try{if(category.type!=='tasks')schedule=planning.read();}catch(e){showToast(e.message,'warn');return;}updateCategory(category.id,name.value,icon.value,order.value,schedule);renderCategoryView();}));form.appendChild(nameG);form.appendChild(grid);const planning=TaskFlowPlanner.scheduleFields(category);if(category.type!=='tasks')form.appendChild(planning.box);form.appendChild(actions);modal.appendChild(form);document.getElementById('windowContainer').classList.add('open');
             }
 
             function showCreateCourseDialog(parentCategoryId) {
@@ -9770,7 +9810,7 @@ function decorateRow(row,variant){
   }else{
    [...metaDiv.children].forEach(n=>n.classList.add('tf37-context-chip'));
    if(record.completed)metaDiv.appendChild(calendarPill(completedLabel(record.completedAt),'tf37-success'));
-   else{if(record.dueDate)metaDiv.appendChild(calendarPill(dueLabel(record.dueDate),'tf37-due'));metaDiv.appendChild(el('span','tf37-pill tf37-status'+(isTaskExpired(record)?' tf37-expired':''),isTaskExpired(record)?'Vencida':'Pendiente'))}
+   else{if(record.dueDate)metaDiv.appendChild(calendarPill(dueLabel(record.dueDate)+(TaskFlowPlanner.time(record.personalDueTime)!==null?' · '+record.personalDueTime:''),'tf37-due'));const deadline=TaskFlowPlanner.dueInfo(record,getGuatemalaNowParts());metaDiv.appendChild(el('span','tf37-pill tf37-status tfp-deadline-status'+(isTaskExpired(record)?' tf37-expired':''),deadline?.label||'Pendiente'))}
   }
  }
  menu(row,variant,record,check);
@@ -9789,7 +9829,8 @@ function prepareList(panel,variant){
  const header=group.querySelector(':scope>.tasks-group-header');group.replaceChildren(header);
  if(variant==='tasks-active'){
   const today=rows.filter(row=>isToday(records.get(row)?.record.dueDate||'')),pending=rows.filter(row=>!today.includes(row));
-  for(const [label,list] of [['Para hoy',today],['Pendientes',pending]]){
+  const approaching=pending.filter(row=>TaskFlowPlanner.dueInfo(records.get(row)?.record,getGuatemalaNowParts())?.tone==='soon');
+  for(const [label,list] of [['Entrega hoy',today],['Próximas entregas',approaching],['Pendientes',pending.filter(row=>!approaching.includes(row))]]){
    if(!list.length)continue;group.appendChild(sectionHeading(label,list.length));const stack=el('div','tf37-record-stack');list.forEach(row=>stack.appendChild(row));group.appendChild(stack);
   }
  }else{const stack=el('div','tf37-record-stack');rows.forEach(row=>stack.appendChild(row));group.appendChild(stack)}
@@ -9954,14 +9995,9 @@ window.__tfRoutineLineIconsV156={
             bindRuntimeRecoveryGuards();
             bindPassiveBackgroundLifecycleV82();
             startResetCountdown();
+            setInterval(refreshPersonalDeadlines,60000);
+            document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPersonalDeadlines();});
 
-            document.addEventListener('click', function(event) {
-                const target = event.target && event.target.closest ? event.target.closest('#btnPolicies') : null;
-                if (!target) return;
-                event.preventDefault();
-                event.stopPropagation();
-                openPoliciesWindow();
-            }, true);
 
             document.addEventListener('click', function(event) {
                 const back = event.target && event.target.closest ? event.target.closest('#policyPageClose, #policyPageCloseBottom') : null;

@@ -1,7 +1,7 @@
 /* Personal edition cache. Never cache accounts, tokens or API responses. */
 'use strict';
 importScripts('./taskflow-media.js');
-const RELEASE='personal-1.2.4-sec1';
+const RELEASE='personal-1.3.0';
 const base=new URL(self.registration.scope);
 const PREFIX='taskflow-personal:'+base.pathname+':';
 const CACHE=PREFIX+RELEASE;

@@ -1,0 +1,41 @@
+/* TaskFlow Personal — planning, using existing interface typography and surfaces. */
+.tfp-panel,.tfp-home,.tfp-schedule-card{border:1px solid rgba(102,151,210,.24);border-radius:18px;background:var(--card-bg,rgba(20,29,48,.65));padding:16px;color:inherit;min-width:0}
+.tfp-planner{display:grid;gap:12px;padding-bottom:20px}
+.tfp-panel{display:grid;gap:12px;margin:0}
+.tfp-heading{font-size:15px;font-weight:800;letter-spacing:.01em;margin:0}
+.tfp-help{font-size:13px;line-height:1.55;opacity:.85;margin:0;overflow-wrap:anywhere}
+.tfp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tfp-field{display:grid;gap:6px;min-width:0;margin:0;font-weight:600}
+.tfp-field .form-input,.tfp-field .form-select{width:100%;min-width:0;box-sizing:border-box;font:inherit;margin:0}
+.tfp-field input[type=time],.tfp-field input[type=date]{min-height:44px}
+.tfp-block-list{display:grid;gap:12px}
+.tfp-block{display:grid;gap:12px;padding:13px;border:1px solid rgba(110,160,220,.26);border-radius:14px}
+.tfp-block-head,.tfp-home-head{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.tfp-home-head{flex-wrap:wrap}
+.tfp-home-text{flex:1 1 180px;min-width:0}
+.tfp-home h3{font-size:18px;margin:5px 0;line-height:1.2}
+.tfp-home .task-item{margin-top:8px}
+.tfp-overline{color:var(--accent,#72d8f4);font-weight:800;letter-spacing:.12em;font-size:10px}
+.tfp-result-number{font-size:clamp(25px,6vw,38px);font-weight:900;color:#35c99c;line-height:1.1;font-variant-numeric:tabular-nums}
+.tfp-bar{height:9px;background:rgba(100,126,155,.22);border-radius:12px;overflow:hidden}
+.tfp-bar i{display:block;height:100%;background:linear-gradient(90deg,#24a5ba,#35c99c);border-radius:12px}
+.tfp-free,.tfp-occupied,.tfp-end{padding:10px 12px;border-radius:10px;background:rgba(72,172,168,.10);border:1px solid rgba(72,172,168,.22);font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.tfp-occupied{display:grid;gap:4px;background:rgba(128,151,183,.08);border-color:rgba(128,151,183,.2)}
+.tfp-occupied span{font-size:12px;opacity:.83;font-weight:500}
+.tfp-warning{color:#edb75b;background:rgba(229,164,58,.09);padding:10px;border-radius:9px;font-size:13px;line-height:1.5}
+.tfp-days{display:flex;flex-wrap:wrap;gap:7px}
+.tfp-day{display:flex;align-items:center;gap:4px;cursor:pointer;padding:6px 8px;border:1px solid rgba(128,151,183,.28);border-radius:8px;font-size:12px}
+.tfp-day input{accent-color:#4ecdc4;min-width:16px;min-height:16px}
+.tfp-schedule-card{font-size:13px;font-weight:700;margin-bottom:12px}
+.tfp-category-time{font-size:11px;opacity:.85;flex-basis:100%;margin-inline-start:8px}
+.tfp-date,.tfp-badge{font-size:11px;border-radius:8px;padding:3px 7px;display:inline-block;white-space:normal;line-height:1.3}
+.tfp-badge{font-weight:750;border:1px solid currentColor}
+body .tfp-due-soon{border-left:3px solid #39c585!important;background:rgba(39,160,104,.12)!important}
+body .tfp-due-today{border-left:3px solid #ff555e!important;background:rgba(235,66,86,.13)!important}
+.tfp-due-soon .tfp-badge{color:#39c585}
+.tfp-due-today .tfp-badge{color:#ff8790}
+.tfp-due-expired .tfp-badge{opacity:.8}
+.tfp-planner [hidden],.tfp-schedule-fields[hidden]{display:none!important}
+@media(max-width:360px){.tfp-grid{grid-template-columns:1fr}.tfp-panel,.tfp-home{padding:12px}}
+body .tfp-due-soon .tfp-deadline-status {color:#39c585!important;border-color:#39c585!important}
+body .tfp-due-today .tfp-deadline-status {color:#ff8790!important;border-color:#ff8790!important}
