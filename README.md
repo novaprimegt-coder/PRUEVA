@@ -1,4 +1,4 @@
-# TaskFlow Personal 1.3.1
+# TaskFlow Personal 1.3.2
 
 Esta rama contiene la edición personal de TaskFlow 12.36. El origen es `novaprimegt-coder/TaskFlow_Sistem` en la revisión `8c505059a390c4b2734d2dec1b4d626143dbfe7a`. La rama principal de PRUEVA mantiene la demostración anterior.
 
@@ -29,8 +29,10 @@ Módulo exclusivo de la rama personal. La reflexión inicial aparece una vez por
 
 Texto: Santa Biblia, Reina-Valera 1909, dominio público, [eBible.org](https://ebible.org/details.php?id=spaRV1909), archivo spaRV1909_vpl.txt; 66 libros y 31.102 registros (incluidos 18 marcadores vacíos de versificación de la edición fuente). El texto comprimido se distribuye en partes y el proceso de compilación verifica su SHA-256 y lo integra como recurso local, sin consultas externas durante el uso.
 
-## Planificación personal · 1.3.1
+## Planificación personal · 1.3.2
 
 Inicio → Mi tiempo disponible: registra descanso, compromisos recurrentes, fechas puntuales o actividades en días alternos. Se descuenta la unión de intervalos (sin duplicar los solapamientos), incluyendo las categorías de hábitos programadas, y se muestran los espacios libres minuto a minuto. Las rutinas internas sin horario y las tareas sin duración deben contabilizarse como compromisos si ocupan tiempo. Las categorías de hábitos admiten hora de inicio y duración editable; el final se calcula automáticamente, incluso al cruzar medianoche. Las tareas pueden tener hora de entrega; pendientes a uno o dos días se señalan en verde y el día de entrega en rojo. No cambia el mecanismo existente de puntuación o penalización. Los datos se conservan con los mecanismos de guardado/sincronización existentes, en campos exclusivos de esta edición; la interfaz de la aplicación original no se modifica. Las políticas no se muestran en el clon. La guía espiritual mantiene su funcionamiento y adopta la paleta de TaskFlow.
 
 Los compromisos pueden tener fechas de vigencia, prioridad y confirmación manual por fecha. Un bloque prioritario pausa únicamente los tramos superpuestos de otros compromisos y categorías en la planificación; el descanso, historial, puntuación y penalizaciones no se modifican. Se puede elegir una fecha de inicio del cálculo de hábitos para planificar etapas sin eliminar categorías.
+
+Importación voluntaria mediante JSON local con formato taskflow-personal-schedule-v1: valida los horarios, añade bloques sin duplicarlos, permite ajustes de descanso por día y requiere guardar el borrador explícitamente. No se incorporan datos personales al código ni se alteran las categorías o tareas.

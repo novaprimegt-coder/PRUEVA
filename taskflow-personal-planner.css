@@ -48,3 +48,9 @@ body .tfp-due-today .tfp-deadline-status {color:#ff8790!important;border-color:#
 .tfp-priority{border-color:rgba(49,200,213,.65);background:rgba(36,165,186,.13)}
 .tfp-paused{border-color:rgba(229,164,58,.35);background:rgba(229,164,58,.07)}
 .tfp-paused span{font-size:12px;opacity:.9}
+.tfp-rest-details,.tfp-import{padding:12px;border:1px solid rgba(128,151,183,.28);border-radius:12px;min-width:0}
+.tfp-rest-details summary{font-size:13px;font-weight:750;cursor:pointer}
+.tfp-rest-details .tfp-help{margin-top:10px}
+.tfp-rest-fields,.tfp-import{display:grid;gap:10px}
+.tfp-rest-fields{margin-top:12px}
+.tfp-import input{max-width:100%;box-sizing:border-box;min-width:0;font-size:12px}

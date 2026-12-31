@@ -43,13 +43,41 @@ function validBlock(b){
  (!b.validFrom||ordinal(b.validFrom)!==null)&&(!b.validUntil||ordinal(b.validUntil)!==null)&&
  (!b.validFrom||!b.validUntil||ordinal(b.validFrom)<=ordinal(b.validUntil));
 }
+function restAt(settings,n){
+ const override=settings.restOverrides?.[week(n)]||{};
+ return {wake:time(override.wake)??time(settings.wake),bed:time(override.bed)??time(settings.bed)};
+}
+function importSchedule(raw){
+ if(!raw||raw.format!=='taskflow-personal-schedule-v1'||!Array.isArray(raw.blocks)||raw.blocks.length>200)throw Error('El archivo no corresponde a un horario de TaskFlow Personal.');
+ const result={wake:raw.wake,bed:raw.bed,habitsFrom:raw.habitsFrom||'',restOverrides:{},blocks:[]};
+ if(time(result.wake)===null||time(result.bed)===null||result.wake===result.bed||result.habitsFrom&&ordinal(result.habitsFrom)===null)throw Error('Horario de descanso o fecha inicial no válidos.');
+ for(const [k,v] of Object.entries(raw.restOverrides||{})){
+  if(!/^[0-6]$/.test(k)||!v||typeof v!=='object'||v.wake&&time(v.wake)===null||v.bed&&time(v.bed)===null)throw Error('Descanso especial no válido.');
+  result.restOverrides[k]={wake:v.wake||'',bed:v.bed||''};
+ }
+ for(const x of raw.blocks){
+  if(!x||typeof x.name!=='string'||x.name.length>120||!['weekly','date','alternate'].includes(x.repeat))throw Error('Actividad no válida.');
+  const b={name:x.name.trim(),start:x.start,end:x.end,repeat:x.repeat,days:Array.isArray(x.days)?[...new Set(x.days.filter(d=>Number.isInteger(d)&&d>=0&&d<=6))]:[],date:x.date||'',validFrom:x.validFrom||'',validUntil:x.validUntil||'',fullDay:x.fullDay===true,priority:x.priority===true,manual:x.manual===true,confirmedDates:Array.isArray(x.confirmedDates)?[...new Set(x.confirmedDates.filter(d=>ordinal(d)!==null))].slice(0,366):[]};
+  if(!validBlock(b))throw Error('Revisa el horario de '+b.name);
+  result.blocks.push(b);
+ }
+ return result;
+}
+function mergeSchedule(current,incoming){
+ const key=b=>JSON.stringify([String(b.name||'').trim().toLowerCase(),b.start,b.end,b.repeat,[...(b.days||[])].sort(),b.repeat==='weekly'?'':b.date||'',b.validFrom||'',b.validUntil||'',!!b.manual,!!b.priority,!!b.fullDay]);
+ const blocks=[...current.blocks],seen=new Set(blocks.map(key));
+ for(const b of incoming.blocks){const k=key(b);if(!seen.has(k)){blocks.push(b);seen.add(k)}}
+ return {...current,...incoming,restOverrides:{...(current.restOverrides||{}),...incoming.restOverrides},blocks};
+}
 function calculate(settings,cats,habits,date){
  const n=ordinal(date);const wake=time(settings?.wake),bed=time(settings?.bed);
  if(n===null||wake===null||bed===null||wake===bed)return null;
  let blocks=[];const incomplete=[],paused=[];
  function add(name,kind,start,len,base){if(start===null||len===null||len<=0)return;const offset=(base-n)*DAY, a=Math.max(0,start+offset),b=Math.min(DAY,start+offset+len);if(b>a)blocks.push({name,kind,start:a,end:b})}
  for(const day of [n-1,n]){
-  add('Descanso','sleep',bed,(wake-bed+DAY)%DAY,day);
+  const rest=restAt(settings,day),next=restAt(settings,day+1);
+  const sleepLength=rest.bed>rest.wake?DAY-rest.bed+next.wake:rest.wake-rest.bed;
+  add('Descanso','sleep',rest.bed,sleepLength,day);
   for(const b of Array.isArray(settings.blocks)?settings.blocks:[]){
    if(!applies(b,day))continue;
    const a=time(b.start),e=time(b.end),length=a!==null&&e!==null?(e===a&&b.fullDay?DAY:(e-a+DAY)%DAY):null;
@@ -111,13 +139,40 @@ function paintTask(item,meta,task,p){
 }
 function scheduleText(cat){const sc=schedule(cat);if(!sc)return '';return sc.end!==null?range(sc.start,sc.end)+' · '+mins(sc.length):sc.length!==null?mins(sc.length)+' · hora pendiente':sc.start!==null?clock(sc.start)+' · duración pendiente':'Sin horario asignado'}
 function planner({getState,onSave,now,notify}){
- const root=el('div','tfp-planner');const raw=getState().settings||{},draft={wake:raw.wake||'',bed:raw.bed||'',habitsFrom:raw.habitsFrom||'',blocks:Array.isArray(raw.blocks)?raw.blocks.map(b=>({...b,days:[...(b.days||[])],confirmedDates:[...(Array.isArray(b.confirmedDates)?b.confirmedDates:[])]})):[]};
+ const root=el('div','tfp-planner');const raw=getState().settings||{},draft={wake:raw.wake||'',bed:raw.bed||'',habitsFrom:raw.habitsFrom||'',restOverrides:JSON.parse(JSON.stringify(raw.restOverrides||{})),blocks:Array.isArray(raw.blocks)?raw.blocks.map(b=>({...b,days:[...(b.days||[])],confirmedDates:[...(Array.isArray(b.confirmedDates)?b.confirmedDates:[])]})):[]};
  const intro=el('section','tfp-panel');intro.append(el('h3','tfp-heading','01 · Tu descanso diario'),el('p','tfp-help','Escribe la hora a la que normalmente te levantas y la hora a la que te acuestas. El sistema resta ese descanso de tus 24 horas. No incluyas aquí comidas, rutinas ni otros compromisos.'));
  const wake=field('A qué hora te levantas','time',draft.wake,'Ejemplo: 05:00'),bed=field('A qué hora te acuestas','time',draft.bed,'Ejemplo: 22:00');const grid=el('div','tfp-grid');grid.append(wake.wrap,bed.wrap);intro.append(grid);
  const habitsFrom=field('Desde cuándo cuentan los hábitos con horario','date',draft.habitsFrom,'Opcional. Antes de esta fecha no se descuentan las categorías de hábitos en el cálculo. No se modifica su historial.');
- intro.append(habitsFrom.wrap);root.append(intro);
+ intro.append(habitsFrom.wrap);
+ const restDetails=el('details','tfp-rest-details');restDetails.append(el('summary','','Ajustar descanso en días especiales'),el('p','tfp-help','Deja las horas vacías si ese día mantienes el descanso habitual. Cambia solo lo que sea diferente.'));
+ const restFields=el('div','tfp-rest-fields');restDetails.append(restFields);intro.append(restDetails);
+ function renderRest(){
+  restFields.replaceChildren();
+  for(let i=0;i<7;i++){
+   const r=draft.restOverrides[i]||{},line=el('div','tfp-grid');
+   const w=field(dayLabels[i]+' · Levantarte','time',r.wake),b=field(dayLabels[i]+' · Acostarte','time',r.bed);
+   w.input.oninput=b.input.oninput=()=>{draft.restOverrides[i]={wake:w.input.value,bed:b.input.value};refresh()};
+   line.append(w.wrap,b.wrap);restFields.append(line);
+  }
+ }
+ root.append(intro);
  const fixed=el('section','tfp-panel');fixed.append(el('h3','tfp-heading','02 · Tiempo que ya está ocupado'),el('p','tfp-help','Añade tus actividades personales, negocio, universidad, traslados, comidas, compromisos y rutinas del sistema que no estén en una categoría con horario. Si un bloque cruza medianoche, se reparte automáticamente. No dupliques categorías programadas.'));
- const list=el('div','tfp-block-list');fixed.append(list);
+ const list=el('div','tfp-block-list');
+ const importer=el('div','tfp-import');importer.append(el('h4','tfp-heading','Importar un horario preparado'),el('p','tfp-help','El archivo añade los bloques al horario visible, conserva los existentes sin duplicarlos y actualiza los horarios de descanso. No guarda cambios hasta que pulses Guardar mi horario.'));
+ const file=el('input','form-input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Archivo de horario JSON');importer.append(file);
+ file.onchange=async()=>{
+  const f=file.files?.[0];if(!f)return;
+  try{
+   if(f.size>128*1024)throw Error('El archivo ocupa demasiado espacio.');
+   const incoming=importSchedule(JSON.parse(await f.text()));
+   const merged=mergeSchedule(draft,incoming);Object.assign(draft,merged);
+   wake.input.value=draft.wake;bed.input.value=draft.bed;habitsFrom.input.value=draft.habitsFrom;
+   if(draft.habitsFrom)date.input.value=draft.habitsFrom;
+   renderRest();renderBlocks();refresh();
+   notify('Horario cargado para revisión. Pulsa Guardar mi horario.','ok');
+  }catch(e){notify('No se pudo importar: '+e.message,'warn')}finally{file.value=''}
+ };
+ fixed.append(importer,list);
  const result=el('section','tfp-panel tfp-result'),date=field('Día que quieres consultar','date',dateFromParts(now()),'Puedes revisar cualquier fecha de tu planificación.');
  function refresh(){draft.wake=wake.input.value;draft.bed=bed.input.value;draft.habitsFrom=habitsFrom.input.value;const {categories,habits}=getState();const calc=calculate(draft,categories,habits,date.input.value);result.replaceChildren(date.wrap);
   if(!calc){result.append(el('p','tfp-help','Completa ambas horas de descanso para calcular tu disponibilidad. Deben ser distintas.'));return}
@@ -174,9 +229,10 @@ function planner({getState,onSave,now,notify}){
  });
  }
  fixed.append(button('+ Añadir bloque',()=>{draft.blocks.push({name:'',start:'',end:'',repeat:'weekly',days:[],date:date.input.value,confirmedDates:[]});renderBlocks();refresh()},'btn btn-primary btn-block'));root.append(fixed);
- const save=button('Guardar mi horario',()=>{draft.wake=wake.input.value;draft.bed=bed.input.value;if(time(draft.wake)===null||time(draft.bed)===null||draft.wake===draft.bed){notify('Indica horas distintas de levantarte y acostarte.','warn');return}for(const b of draft.blocks){if(!validBlock(b)){notify('Completa nombre, horario y días; confirma que la fecha inicial no sea posterior a la final.','warn');return}}onSave({wake:draft.wake,bed:draft.bed,habitsFrom:draft.habitsFrom,blocks:draft.blocks.map(b=>({...b,name:b.name.trim()}))});notify('Horario guardado','ok');refresh()},'btn btn-primary btn-block');
+ const save=button('Guardar mi horario',()=>{draft.wake=wake.input.value;draft.bed=bed.input.value;if(time(draft.wake)===null||time(draft.bed)===null||draft.wake===draft.bed){notify('Indica horas distintas de levantarte y acostarte.','warn');return}for(let i=0;i<7;i++){const r=draft.restOverrides[i]||{},w=time(r.wake)??time(draft.wake),b=time(r.bed)??time(draft.bed);if(w===b){notify('Revisa las horas de descanso del '+dayLabels[i]+'.','warn');return}}
+ for(const b of draft.blocks){if(!validBlock(b)){notify('Completa nombre, horario y días; confirma que la fecha inicial no sea posterior a la final.','warn');return}}onSave({wake:draft.wake,bed:draft.bed,habitsFrom:draft.habitsFrom,restOverrides:draft.restOverrides,blocks:draft.blocks.map(b=>({...b,name:b.name.trim()}))});notify('Horario guardado','ok');refresh()},'btn btn-primary btn-block');
  const output=el('section','tfp-panel');output.append(el('h3','tfp-heading','03 · Tu disponibilidad real'),el('p','tfp-help','Revisa el cálculo y guarda tu horario. Los hábitos con horario se descuentan automáticamente.'));root.append(output,result,save);
- wake.input.oninput=bed.input.oninput=habitsFrom.input.oninput=date.input.oninput=refresh;renderBlocks();refresh();return root;
+ wake.input.oninput=bed.input.oninput=habitsFrom.input.oninput=date.input.oninput=refresh;renderRest();renderBlocks();refresh();return root;
 }
-root.TaskFlowPlanner=Object.freeze({time,duration,clock,mins,range,ordinal,dateFromParts,dueInfo,schedule,eligible,applies,calculate,scheduleFields,dueField,paintTask,scheduleText,planner});
+root.TaskFlowPlanner=Object.freeze({time,duration,clock,mins,range,ordinal,dateFromParts,dueInfo,schedule,eligible,applies,importSchedule,mergeSchedule,restAt,calculate,scheduleFields,dueField,paintTask,scheduleText,planner});
 })(typeof window!=='undefined'?window:globalThis);

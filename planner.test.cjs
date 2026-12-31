@@ -55,4 +55,19 @@ test('habit schedules begin on a chosen date without removing categories',()=>{
  assert.equal(p.calculate(s,[c],[],'2027-02-01').available,900);
  assert.equal(p.calculate(s,[c],[],'2027-02-02').available,900);
 });
+test('import validates schema and dates, merges without duplicates, and does not mutate original files',()=>{
+ const a={format:'taskflow-personal-schedule-v1',wake:'05:00',bed:'21:30',habitsFrom:'2027-02-01',blocks:[{name:'Estudio',start:'15:00',end:'22:00',repeat:'weekly',days:[6],priority:true,validFrom:'2027-02-01'}]};
+ const r=p.importSchedule(a);assert.equal(r.blocks.length,1);assert.equal(r.blocks[0].priority,true);
+ const old={wake:'06:00',bed:'22:00',blocks:[{name:'Previo',start:'09:00',end:'10:00',repeat:'weekly',days:[1]}]};
+ const merged=p.mergeSchedule(old,r);assert.equal(merged.blocks.length,2);assert.equal(old.blocks.length,1);assert.equal(p.mergeSchedule(merged,r).blocks.length,2);
+ assert.throws(()=>p.importSchedule({...a,format:'invalid'}));
+ assert.throws(()=>p.importSchedule({...a,blocks:[{...a.blocks[0],validUntil:'2027-01-01'}]}));
+ assert.throws(()=>p.importSchedule({...a,blocks:[{...a.blocks[0],start:'25:00'}]}));
+});
+test('weekday sleep override spans midnight and preserves other days',()=>{
+ const s={wake:'05:00',bed:'21:30',restOverrides:{6:{bed:'22:30'},0:{wake:'06:00'}},blocks:[]};
+ assert.equal(p.calculate(s,[],[],'2027-02-06').available,1050);
+ assert.equal(p.calculate(s,[],[],'2027-02-07').available,930);
+ assert.equal(p.calculate(s,[],[],'2027-02-08').available,990);
+});
 console.log(n+' planning checks passed');
