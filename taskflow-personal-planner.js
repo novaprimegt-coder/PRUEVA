@@ -158,7 +158,7 @@ function planner({getState,onSave,now,notify}){
  root.append(intro);
  const fixed=el('section','tfp-panel');fixed.append(el('h3','tfp-heading','02 · Tiempo que ya está ocupado'),el('p','tfp-help','Añade tus actividades personales, negocio, universidad, traslados, comidas, compromisos y rutinas del sistema que no estén en una categoría con horario. Si un bloque cruza medianoche, se reparte automáticamente. No dupliques categorías programadas.'));
  const list=el('div','tfp-block-list');
- const importer=el('div','tfp-import');importer.append(el('h4','tfp-heading','Importar un horario preparado'),el('p','tfp-help','El archivo añade los bloques al horario visible, conserva los existentes sin duplicarlos y actualiza los horarios de descanso. No guarda cambios hasta que pulses Guardar mi horario.'));
+ const importer=el('details','tfp-import');importer.append(el('summary','tfp-heading','Importar otro horario (opcional)'),el('p','tfp-help','El archivo añade los bloques al horario visible, conserva los existentes sin duplicarlos y actualiza los horarios de descanso. No guarda cambios hasta que pulses Guardar mi horario.'));
  const file=el('input','form-input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Archivo de horario JSON');importer.append(file);
  file.onchange=async()=>{
   const f=file.files?.[0];if(!f)return;

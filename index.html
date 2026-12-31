@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<head><base href="./"><meta name="taskflow-edition" content="personal"><meta name="robots" content="noindex,nofollow,noarchive"><script src="./taskflow-media.js?v=1"></script><script src="./taskflow-personal.js?v=1.0.1"></script><script src="./taskflow-personal-planner.js?v=1.3.2"></script>
+<head><base href="./"><meta name="taskflow-edition" content="personal"><meta name="robots" content="noindex,nofollow,noarchive"><script src="./taskflow-media.js?v=1"></script><script src="./taskflow-personal.js?v=1.0.1"></script><script src="./taskflow-personal-planner.js?v=1.3.3"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a14">
@@ -4522,7 +4522,7 @@ position:absolute!important;top:50%!important;transform:translateY(-50%)!importa
 #windowContainer.window-container.open.tf-protocol-t12-finished #windowContent[data-tf-routine] .tf156-routine-list button.tf15-launch{display:none!important;}
 #windowContainer.window-container.open #windowContent[data-tf-routine='mentalist']:has(.tf156-routine-list button.tf15-launch) button.tfm-start{display:none!important;}
 #windowContainer.window-container.open.tf-protocol-t12-locked #windowContent[data-tf-routine] .v85-routine-modal-head > .window-close{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
-#windowContainer.window-container.open.tf-protocol-t12-finished #windowContent[data-tf-routine] .v85-routine-modal-head > .window-close{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}</style><link id="tfChromaticV210" rel="stylesheet" href="./taskflow-chromatic-v210.css?v=f19837433b80&amp;release=211-modals-center"><link id="tfAnimeV212" rel="stylesheet" href="./taskflow-anime-v212.css?v=f19837433b80&amp;release=212-polish"><link id="tfVisualV214" rel="stylesheet" href="./taskflow-visual-v214.css?v=f19837433b80&amp;release=214-218"><link rel="stylesheet" href="./taskflow-personal-planner.css?v=1.3.2">
+#windowContainer.window-container.open.tf-protocol-t12-finished #windowContent[data-tf-routine] .v85-routine-modal-head > .window-close{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}</style><link id="tfChromaticV210" rel="stylesheet" href="./taskflow-chromatic-v210.css?v=f19837433b80&amp;release=211-modals-center"><link id="tfAnimeV212" rel="stylesheet" href="./taskflow-anime-v212.css?v=f19837433b80&amp;release=212-polish"><link id="tfVisualV214" rel="stylesheet" href="./taskflow-visual-v214.css?v=f19837433b80&amp;release=214-218"><link rel="stylesheet" href="./taskflow-personal-planner.css?v=1.3.3">
 </head>
 <body><div id="tfPermissionGateT52" role="dialog" aria-modal="true" aria-labelledby="tf161ClockLocationTitle" hidden></div><script id="tfPermissionsT52Early">(() => {
 'use strict';
@@ -7606,24 +7606,67 @@ resumeLocation();
                 protocol.innerHTML=`<div class="v79-protocol-title">PROTOCOLO DE RECUPERACIÓN</div><div><b>1</b><span>Identifica exactamente qué obligación falló.</span></div><div><b>2</b><span>Completa hoy todas las obligaciones activas sin dejar pendientes.</span></div><div><b>3</b><span>Cierra el día perfecto y evita repetir el mismo fallo en el siguiente ciclo.</span></div>`;
                 panel.appendChild(protocol);
             }
-            function openPersonalTime(){
+            const tfScheduleSeedVersion='2027-plan-v1';
+            let tfScheduleSeedFlight=null,tfScheduleSeedAttemptedUid='',tfScheduleSeedAttemptAt=0;
+            async function tfApplyPreparedSchedule(){
+                if(!window.__tfCoreInitialized||document.hidden||meta.personalAvailabilitySeedRevision===tfScheduleSeedVersion)return false;
+                const auth=window.TaskFlowFirebase,cloud=window.TaskFlowCloudSync,user=auth?.getUser?.(),uid=user?.uid;
+                if(!uid||cloud?.getUid?.()!==uid||cloud?.getBinding?.()!==uid)return false;
+                if(tfScheduleSeedFlight?.uid===uid)return tfScheduleSeedFlight.promise;
+                if(tfScheduleSeedAttemptedUid===uid&&Date.now()-tfScheduleSeedAttemptAt<15000)return false;
+                tfScheduleSeedAttemptedUid=uid;tfScheduleSeedAttemptAt=Date.now();
+                const attempt={uid,promise:null};tfScheduleSeedFlight=attempt;
+                const sameAccount=()=>auth.getUser()?.uid===uid&&cloud.getUid()===uid&&cloud.getBinding()===uid;
+                attempt.promise=(async()=>{
+                    try{
+                        if(!(await cloud.syncNow())||!sameAccount()||document.hidden)return false;
+                        if(localStorage.getItem(STORAGE_KEY)!==__tfLastSerialized)loadData();
+                        if(meta.personalAvailabilitySeedRevision===tfScheduleSeedVersion)return true;
+                        const token=await auth.getIdToken(false);if(!token||!sameAccount())return false;
+                        const response=await fetch('./api/personal-schedule',{headers:{Authorization:'Bearer '+token},credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(10000)});
+                        if(!response.ok||!sameAccount())return false;
+                        const payload=await response.json();if(payload.revision!==tfScheduleSeedVersion||!sameAccount())return false;
+                        const preset=TaskFlowPlanner.importSchedule(payload.schedule);
+                        // No change is made to categories, habits, tasks or their scoring. Reconcile before saving.
+                        if(!sameAccount()||document.hidden||document.querySelector('#windowContainer.open .tfp-planner'))return false;
+                        if(localStorage.getItem(STORAGE_KEY)!==__tfLastSerialized)loadData();
+                        if(meta.personalAvailabilitySeedRevision===tfScheduleSeedVersion)return true;
+                        const previous=meta.personalAvailability,backup=meta.personalAvailabilityBeforeSeed,revision=meta.personalAvailabilitySeedRevision;
+                        meta.personalAvailabilityBeforeSeed=previous||null;
+                        meta.personalAvailability=preset;meta.personalAvailabilitySeedRevision=tfScheduleSeedVersion;
+                        if(!saveToStorage(true)){meta.personalAvailability=previous;meta.personalAvailabilityBeforeSeed=backup;meta.personalAvailabilitySeedRevision=revision;return false}
+                        renderPersonalPlanningHome();void cloud.syncNow();return true;
+                    }catch(_){return false}
+                    finally{if(tfScheduleSeedFlight===attempt)tfScheduleSeedFlight=null}
+                })();return attempt.promise;
+            }
+            function tfQueueScheduleSeed(){setTimeout(()=>{void tfApplyPreparedSchedule()},350)}
+            document.addEventListener('taskflow:firebase-auth-changed',tfQueueScheduleSeed);
+            document.addEventListener('taskflow:cloud-snapshot-applied',tfQueueScheduleSeed);
+            window.addEventListener('online',tfQueueScheduleSeed);
+            window.addEventListener('focus',tfQueueScheduleSeed);
+            async function openPersonalTime(){
                 currentCategoryId=null;currentCourseId=null;
                 const content=document.getElementById('windowContent');SafeDOM.clear(content);
                 const head=SafeDOM.createElement('div','window-header-main');head.appendChild(SafeDOM.createElement('h2','','Mi tiempo disponible'));head.appendChild(createIconButton('window-close','fas fa-times',closeWindow));content.appendChild(head);
-                content.appendChild(TaskFlowPlanner.planner({getState:()=>({settings:meta.personalAvailability,categories,habits}),onSave:value=>{meta.personalAvailability=value;saveToStorage(true);renderPersonalPlanningHome();},now:getGuatemalaNowParts,notify:showToast}));
+                const loading=SafeDOM.createElement('p','tfp-help','Cargando horario…');content.appendChild(loading);
                 document.getElementById('windowContainer').classList.add('open');
+                // Let the owner's provided plan load automatically. The planner remains usable offline.
+                await tfApplyPreparedSchedule();
+                if(!loading.isConnected||!document.getElementById('windowContainer').classList.contains('open'))return;
+                loading.remove();
+                content.appendChild(TaskFlowPlanner.planner({getState:()=>({settings:meta.personalAvailability,categories,habits}),onSave:value=>{meta.personalAvailability=value;saveToStorage(true);renderPersonalPlanningHome();},now:getGuatemalaNowParts,notify:showToast}));
             }
             function renderPersonalPlanningHome(){
                 const wrap=document.querySelector('.wrap');if(!wrap)return;
                 let box=document.getElementById('tfPersonalPlanningHome');
-                if(!box){box=SafeDOM.createElement('section','dashboard-card tfp-home');box.id='tfPersonalPlanningHome';const anchor=document.querySelector('.reset-countdown-card');if(anchor)anchor.after(box);else wrap.prepend(box);}
-                SafeDOM.clear(box);
-                const p=getGuatemalaNowParts(),date=TaskFlowPlanner.dateFromParts(p),result=TaskFlowPlanner.calculate(meta.personalAvailability,categories,habits,date);
-                const left=SafeDOM.createElement('div','tfp-home-text');left.appendChild(SafeDOM.createElement('span','tfp-overline','PLANIFICACIÓN PERSONAL'));left.appendChild(SafeDOM.createElement('h3','', 'Mi tiempo disponible'));
-                left.appendChild(SafeDOM.createElement('p','tfp-help',result?TaskFlowPlanner.mins(result.available)+' libres hoy según tu horario'+(result.incomplete.length?' · Hay categorías sin programar':''):'Registra tus horarios para conocer el tiempo libre.'));
-                const head=SafeDOM.createElement('div','tfp-home-head');head.appendChild(left);head.appendChild(createButtonWithIcon('btn btn-sm','fas fa-clock','Ver horario',openPersonalTime));box.appendChild(head);
+                const p=getGuatemalaNowParts();
                 const soon=tasks.map(task=>({task,state:TaskFlowPlanner.dueInfo(task,p)})).filter(x=>x.state&&['today','soon'].includes(x.state.tone)).sort((a,b)=>a.state.days-b.state.days||(a.task.personalDueTime||'23:59').localeCompare(b.task.personalDueTime||'23:59'));
-                if(soon.length){box.appendChild(SafeDOM.createElement('h4','tfp-heading','Próximas entregas'));for(const {task} of soon)box.appendChild(renderGlobalTaskItem(task,'Próximas entregas'));}
+                // The large availability card is removed; retain only actual task deadlines.
+                if(!soon.length){box?.remove();return}
+                if(!box){box=SafeDOM.createElement('section','dashboard-card tfp-home');box.id='tfPersonalPlanningHome';const anchor=document.querySelector('.reset-countdown-card');if(anchor)anchor.after(box);else wrap.prepend(box);}
+                SafeDOM.clear(box);box.appendChild(SafeDOM.createElement('h4','tfp-heading','Próximas entregas'));
+                for(const {task} of soon)box.appendChild(renderGlobalTaskItem(task,'Próximas entregas'));
             }
             function refreshPersonalDeadlines(){
                 if(document.hidden)return;
@@ -9989,7 +10032,7 @@ window.__tfRoutineLineIconsV156={
             tfV99RuntimeSanityCheck();
             renderAll();
             setupQuickActionButtons();
-            window.__tfCoreInitialized=true;
+            window.__tfCoreInitialized=true;tfQueueScheduleSeed();
 
             // V82 · controlador pasivo: minimizar no ejecuta guardados, renderizados ni restauraciones.
             bindRuntimeRecoveryGuards();
