@@ -39,3 +39,12 @@ body .tfp-due-today{border-left:3px solid #ff555e!important;background:rgba(235,
 @media(max-width:360px){.tfp-grid{grid-template-columns:1fr}.tfp-panel,.tfp-home{padding:12px}}
 body .tfp-due-soon .tfp-deadline-status {color:#39c585!important;border-color:#39c585!important}
 body .tfp-due-today .tfp-deadline-status {color:#ff8790!important;border-color:#ff8790!important}
+.tfp-control-group{display:grid;gap:8px}
+.tfp-option{display:flex;gap:10px;align-items:flex-start;padding:11px;border:1px solid rgba(128,151,183,.28);border-radius:10px;cursor:pointer}
+.tfp-option input{accent-color:#4ecdc4;width:18px;height:18px;flex:0 0 18px;margin:2px 0}
+.tfp-option>div{display:grid;gap:4px;min-width:0;font-size:13px}
+.tfp-optional,.tfp-paused{display:grid;gap:7px;padding:12px;border:1px solid rgba(128,151,183,.3);border-radius:12px;background:rgba(128,151,183,.08);font-size:13px;overflow-wrap:anywhere}
+.tfp-optional .btn{justify-self:start;max-width:100%;white-space:normal}
+.tfp-priority{border-color:rgba(49,200,213,.65);background:rgba(36,165,186,.13)}
+.tfp-paused{border-color:rgba(229,164,58,.35);background:rgba(229,164,58,.07)}
+.tfp-paused span{font-size:12px;opacity:.9}
