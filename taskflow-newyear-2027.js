@@ -3,15 +3,15 @@
  'use strict';
  const start=Date.parse('2027-01-01T06:00:00Z'), end=Date.parse('2027-01-08T06:00:00Z');
  const key='taskflow-personal:newyear-2027:dismissed';
- let dialog=null, dismissed=false, timer=0, notifying=false, notified=false;
+ let dialog=null, dismissed=false, timer=0, notifying=false, notified=false, optIn=null, declined=false, requesting=false;
  const noticeKey=key+':notification';
  async function notify(){
   if(notifying||notified||!('Notification' in window)||Notification.permission!=='granted')return;
-  try{if(localStorage.getItem(noticeKey)==='1')return}catch(_){}
+  try{if(localStorage.getItem(noticeKey)==='1'){notified=true;return}}catch(_){}
   notifying=true;
   try{
    const registration=await navigator.serviceWorker?.getRegistration();
-   if(!armed()||!window.TaskFlowFirebase?.getUser?.()?.uid)return;
+   if(Date.now()<start||Date.now()>=end||!window.TaskFlowFirebase?.getUser?.()?.uid)return;
    if(!registration?.active)return;
    await registration.showNotification('¡Bienvenido al 2027! ✦',{body:'Un nuevo año, nuevas metas. Comienza tu siguiente capítulo en TaskFlow Personal.',tag:'taskflow-personal-newyear-2027',icon:'./assets/pwa/taskflow-192.png',silent:true});
    notified=true;try{localStorage.setItem(noticeKey,'1')}catch(_){}
@@ -25,6 +25,23 @@
   return !!window.TaskFlowFirebase?.getUser?.()?.uid &&
     !visible(document.getElementById('tfPermissionGateT52')) &&
     !document.querySelector('dialog[open], #windowContainer.open');
+ }
+ function hideOptIn(){optIn?.remove();optIn=null}
+ function offerOptIn(){
+  const eligible=Date.now()<start&&Date.now()>=start-24*60*60*1000&&available()&&
+   !declined&&('Notification' in window)&&Notification.permission==='default'&&
+   typeof Notification.requestPermission==='function'&&('serviceWorker' in navigator);
+  if(!eligible){hideOptIn();return}
+  if(optIn)return;
+  const o=document.createElement('aside');o.id='tf2027-optin';o.setAttribute('aria-label','Aviso de Año Nuevo');
+  o.innerHTML='<div class="tf27-opt-icon" aria-hidden="true">✦</div><div><strong>Un aviso especial a medianoche</strong><p>Activa las notificaciones de Chrome y deja TaskFlow abierto para recibirlo.</p><button type="button" class="tf27-opt-enable">Activar aviso</button></div><button type="button" class="tf27-opt-close" aria-label="Ocultar aviso">×</button>';
+  o.querySelector('.tf27-opt-close').addEventListener('click',()=>{declined=true;hideOptIn()});
+  o.querySelector('.tf27-opt-enable').addEventListener('click',async()=>{
+   if(requesting||Notification.permission!=='default')return;
+   requesting=true;o.querySelector('.tf27-opt-enable').disabled=true;
+   try{await Notification.requestPermission()}catch(_){}finally{requesting=false;declined=true;hideOptIn();tick()}
+  });
+  optIn=o;document.body.appendChild(o);
  }
  function make(){
   const d=document.createElement('dialog');
@@ -43,22 +60,22 @@
  </svg>
  <span class="tf2027-badge">✦ &nbsp; UN NUEVO COMIENZO &nbsp; ✦</span><strong class="tf2027-year">2027</strong></div>
  <div class="tf2027-message"><p class="tf2027-kicker">TASKFLOW PERSONAL · NUEVO CAPÍTULO</p><h2 id="tf2027-title">¡Bienvenido al 2027!</h2><p id="tf2027-copy">Hoy comienza una nueva historia. Haz que tus sueños tengan un plan, tus decisiones un propósito y tus pequeños esfuerzos se conviertan en grandes victorias.</p><div class="tf2027-footer"><span>✦</span> Un día a la vez. Una meta a la vez. <span>✦</span></div></div></div>`;
-  d.querySelector('button').addEventListener('click',()=>{remember();d.close();d.remove();dialog=null;clearTimeout(timer)});
+  d.querySelector('button').addEventListener('click',()=>{remember();d.close();d.remove();dialog=null;tick()});
   d.addEventListener('cancel',()=>remember());
-  d.addEventListener('close',()=>{remember();d.remove();if(dialog===d){dialog=null;clearTimeout(timer)}});
+  d.addEventListener('close',()=>{remember();d.remove();if(dialog===d){dialog=null;tick()}});
   document.body.appendChild(d);return d;
  }
  function tick(){
   clearTimeout(timer);
   const now=Date.now();
-  if(now>=end){if(dialog?.open)dialog.close();return}
-  if(seen())return;
-  if(now<start){timer=setTimeout(tick,Math.min(start-now,2147483647));return}
+  if(now>=end){hideOptIn();if(dialog?.open)dialog.close();return}
+  if(now<start){offerOptIn();timer=setTimeout(tick,Math.min(start-now,now>=start-24*60*60*1000?1000:Math.min(start-24*60*60*1000-now,2147483647)));return}
+  hideOptIn();
   if(window.TaskFlowFirebase?.getUser?.()?.uid)void notify();
-  if(!dialog&&available()){
+  if(!seen()&&!dialog&&available()){
    try{dialog=make();dialog.showModal()}catch(_){dialog?.remove();dialog=null}
   }
-  timer=setTimeout(tick,1000);
+  if(!seen()||(('Notification' in window)&&Notification.permission==='granted'&&!notified))timer=setTimeout(tick,1000);
  }
  function init(){tick();document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);window.addEventListener('pageshow',tick);window.addEventListener('storage',e=>{if(e.key===key&&seen()&&dialog?.open)dialog.close()})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
