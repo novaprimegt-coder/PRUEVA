@@ -1,0 +1,24 @@
+#tf2027-welcome{position:fixed!important;inset:0!important;margin:auto!important;width:min(94vw,560px)!important;max-width:94vw!important;max-height:92dvh!important;padding:0!important;overflow:auto!important;border:1px solid #9bd4f477!important;border-radius:26px!important;background:#0a132c!important;color:#f1f7ff!important;box-shadow:0 28px 90px #020617d9,0 0 55px #63c6fb22!important;font-family:system-ui,sans-serif!important;font-size:16px!important;text-align:center!important;line-height:1.5!important;animation:tf27-entrance .65s cubic-bezier(.19,1,.22,1) both}
+#tf2027-welcome::backdrop{background:rgba(3,8,23,.82);backdrop-filter:blur(7px)}
+#tf2027-welcome *{box-sizing:border-box}
+#tf2027-welcome .tf2027-shell{position:relative;isolation:isolate}
+#tf2027-welcome .tf2027-close{position:absolute!important;top:12px!important;right:12px!important;z-index:5!important;display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;color:#f4f8ff!important;background:#0b1738d9!important;border:1px solid #9bd4f455!important;font-size:29px!important;line-height:1!important;cursor:pointer!important}
+#tf2027-welcome button:focus-visible{outline:3px solid #ffe0a0;outline-offset:3px}
+#tf2027-welcome .tf2027-stage{min-height:230px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#345e8a 0,transparent 52%),linear-gradient(160deg,#171d49,#0b193a 65%,#233d64);display:flex;flex-direction:column;align-items:center;padding:32px 10px 108px;justify-content:flex-start}
+#tf2027-welcome .tf2027-stage svg{position:absolute;bottom:0;left:0;width:100%;height:auto;pointer-events:none}
+#tf2027-welcome .tf2027-badge{position:relative;font-size:10px;font-weight:800;color:#fddda0;letter-spacing:.23em;white-space:nowrap;line-height:1.4;margin-top:5px}
+#tf2027-welcome .tf2027-year{position:relative;display:block;font-size:clamp(86px,25vw,138px);font-weight:900;line-height:.97;letter-spacing:-.07em;margin:8px 0 0;color:#fff0c2;background:linear-gradient(#fff7d5,#ffd88c 52%,#d89d53);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 18px #e6b06b44);font-variant-numeric:lining-nums}
+#tf2027-welcome .tf2027-message{padding:24px 28px 28px;background:linear-gradient(#0c1732,#0a132c);position:relative}
+#tf2027-welcome .tf2027-kicker{margin:0 0 7px;color:#82e6f5;font-size:10px;letter-spacing:.17em;font-weight:800;line-height:1.5}
+#tf2027-welcome h2{margin:0 0 14px;font-size:clamp(23px,5.7vw,32px);line-height:1.18;font-weight:800;color:#fff!important;letter-spacing:-.02em;background:none!important;-webkit-text-fill-color:currentColor!important}
+#tf2027-welcome #tf2027-copy{margin:0 auto;max-width:420px;font-size:15px;line-height:1.65;color:#d2e0f4;font-weight:400}
+#tf2027-welcome .tf2027-footer{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #94a9dc2a;color:#ffe0a0;font-weight:700;font-size:12px;line-height:1.4}
+#tf2027-welcome .tf27-fire{animation:tf27-bloom 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#tf2027-welcome .tf27-fire-alt{animation-delay:1s}
+#tf2027-welcome .tf27-rocket{animation:tf27-flight 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tf27-entrance{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tf27-bloom{0%,100%{opacity:.55}48%{opacity:1}}
+@keyframes tf27-flight{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(min-width:500px){#tf2027-welcome .tf2027-stage{min-height:280px;padding-bottom:124px}}
+@media(max-height:580px){#tf2027-welcome .tf2027-stage{min-height:167px;padding:21px 10px 70px}#tf2027-welcome .tf2027-stage svg{max-height:160px}#tf2027-welcome .tf2027-year{font-size:74px}#tf2027-welcome .tf2027-message{padding:16px 22px 20px}}
+@media(prefers-reduced-motion:reduce){#tf2027-welcome,#tf2027-welcome *{animation:none!important;transition:none!important}}

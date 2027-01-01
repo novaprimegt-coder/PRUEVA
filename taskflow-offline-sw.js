@@ -1,7 +1,7 @@
 /* Personal edition cache. Never cache accounts, tokens or API responses. */
 'use strict';
 importScripts('./taskflow-media.js');
-const RELEASE='personal-1.3.3';
+const RELEASE='personal-1.3.4';
 const base=new URL(self.registration.scope);
 const PREFIX='taskflow-personal:'+base.pathname+':';
 const CACHE=PREFIX+RELEASE;
@@ -80,4 +80,16 @@ self.addEventListener('fetch',event=>{
    return await self.TaskFlowPersonalMedia.response(event.request,{},cachedFetch)||serve(event.request);
   })());
  }else event.respondWith(serve(event.request));
+});
+
+// Only this welcome notification uses this handler; preserve other notifications.
+self.addEventListener('notificationclick',event=>{
+ if(event.notification.tag!=='taskflow-personal-newyear-2027')return;
+ event.notification.close();
+ event.waitUntil((async()=>{
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const app=windows.find(client=>client.url.startsWith(base.href));
+  if(app)return app.focus();
+  return self.clients.openWindow(base.href);
+ })());
 });

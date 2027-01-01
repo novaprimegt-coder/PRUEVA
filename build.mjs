@@ -33,7 +33,9 @@ await integrateSpiritual(source,dest);
 const entry=new URL('index.html',dest);
 const original=await readFile(entry,'utf8');
 if(!original.includes('</head>'))throw Error('Entrada PWA no válida');
-await writeFile(entry,original.replace('taskflow-personal.js?v=1.0.1','taskflow-personal.js?v=1.3.3').replace('</head>',[
+await writeFile(entry,original.replace('taskflow-personal.js?v=1.0.1','taskflow-personal.js?v=1.3.4').replace('</head>',[
+ '<link rel="stylesheet" href="./taskflow-newyear-2027.css">',
+ '<script src="./taskflow-newyear-2027.js" defer></script>',
  '<link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials">',
  '<link rel="icon" type="image/png" sizes="192x192" href="./assets/pwa/taskflow-192.png">',
  '<link rel="apple-touch-icon" href="./assets/pwa/taskflow-192.png">',

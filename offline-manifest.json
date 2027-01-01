@@ -80,5 +80,7 @@
   "assets/pwa/taskflow-192.png",
   "assets/pwa/taskflow-512.png",
   "taskflow-personal-planner.js",
-  "taskflow-personal-planner.css"
+  "taskflow-personal-planner.css",
+  "taskflow-newyear-2027.js",
+  "taskflow-newyear-2027.css"
 ]
